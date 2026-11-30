@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e09">
+<meta name="description" content="IVAN-NET — a green-terminal themed web interface. Version 1.1 Alpha.">
+<title>ИВАН-СЕТЬ | IVAN-NET — v1.1 ALPHA</title>
+
+<style>
+:root {
+    --bg: #080e09;
+    --surface: #101b12;
+    --panel: #142318;
+    --green: #79df91;
+    --bright: #b0ffc0;
+    --dim: #62866b;
+    --border: #34553b;
+    --shadow: rgba(83, 255, 119, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 22px;
+    background: var(--bg);
+    color: var(--green);
+    font-family: "Courier New", monospace;
+    min-height: 100vh;
+}
+
+/* CRT EFFECT */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        rgba(0, 0, 0, 0.08) 1px,
+        transparent 3px
+    );
+    opacity: 0.35;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 998;
+    box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.65);
+}
+
+h1 {
+    text-align: center;
+    letter-spacing: 6px;
+    font-size: 30px;
+    color: var(--bright);
+    text-shadow: 0 0 12px var(--shadow);
+}
+
+h2 {
+    letter-spacing: 3px;
+}
+
+h3 {
+    letter-spacing: 2px;
+    font-size: 15px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+.center {
+    text-align: center;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 22px 0;
+}
+
+/* SYSTEM HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.topbarName {
+    color: var(--bright);
+    letter-spacing: 2px;
+}
+
+.topbarStatus {
+    color: var(--green);
+}
+
+.topbarClock {
+    color: var(--dim);
+}
+
+/* GENERAL INTERFACE */
+
+.screen {
+    display: none;
+    max-width: 1050px;
+    margin: auto;
+}
+
+#home {
+    display: block;
+}
+
+.panel {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 18px;
+    margin: 16px 0;
+    box-shadow: 0 0 18px var(--shadow);
+}
+
+.panelTitle {
+    color: var(--bright);
+    letter-spacing: 2px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.systemText {
+    color: var(--dim);
+    font-size: 12px;
+}
+
+.highlight {
+    color: var(--bright);
+}
+
+.dividerText {
+    color: var(--dim);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* BUTTONS */
+
+button, select {
+    background: #15291a;
+    color: var(--green);
+    border: 1px solid var(--border);
+    padding: 11px 15px;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin: 4px;
+    transition: 0.15s;
+}
+
+button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--bright);
+    outline-offset: 2px;
+}
+
+button:hover {
+    background: #24432b;
+    border-color: var(--bright);
+    color: var(--bright);
+    box-shadow: 0 0 10px var(--shadow);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+select option {
+    background: var(--bg);
+    color: var(--green);
+}
+
+.backButton {
+    margin-bottom: 15px;
+}
+
+/* MAIN MENU */
+
+.menuGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.menuCard {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 17px;
+    min-height: 125px;
+}
+
+.menuNumber {
+    color: var(--dim);
+    font-size: 12px;
+}
+
+.menuName {
+    color: var(--bright);
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.menuCard button {
+    width: 100%;
+    margin: 0;
+}
+
+/* INPUTS */
+
+input {
+    background: var(--bg);
+    color: var(--bright);
+    border: 1px solid var(--border);
+    padding: 12px;
+    font-family: inherit;
+    width: 65%;
+    max-width: 650px;
+}
+
+input:focus {
+    outline: 1px solid var(--green);
+    box-shadow: 0 0 10px var(--shadow);
+}
+
+input::placeholder {
+    color: #526d57;
+}
+
+/* TERMINAL */
+
+#output {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    min-height: 180px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.terminalPrompt {
+    color: var(--bright);
+}
+
+/* BROWSER */
+
+.searchHeader {
+    color: var(--bright);
+    letter-spacing: 3px;
+    font-size: 17px;
+}
+
+.searchInfo {
+    color: var(--dim);
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.browserStatus {
+    color: var(--dim);
+    font-size: 11px;
+    border-left: 2px solid var(--green);
+    padding: 8px 12px;
+    background: var(--surface);
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+#browserContent {
+    border: 1px solid var(--border);
+    width: 100%;
+    height: 480px;
+    background: white;
+    position: relative;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: white;
+}
+
+#browserError {
+    display: none;
+    background: var(--surface);
+    padding: 25px;
+    height: 100%;
+    line-height: 1.8;
+}
+
+.errorTitle {
+    color: var(--bright);
+    font-size: 18px;
+}
+
+.browserControls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+
+/* ARCADE */
+
+.gameTabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.gamePanel {
+    display: none;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    padding: 16px;
+    margin-top: 14px;
+}
+
+.gamePanel.active {
+    display: block;
+}
+
+.gameCanvas {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 14px auto;
+    background: #030704;
+    border: 1px solid var(--green);
+    image-rendering: pixelated;
+}
+
+.gameInfo {
+    color: var(--dim);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.mineGrid {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(25px, 36px));
+    gap: 3px;
+    justify-content: center;
+    margin: 16px auto;
+}
+
+.mineCell {
+    width: 100%;
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: bold;
+    background: #15291a;
+}
+
+.mineCell.revealed {
+    background: #0b130d;
+    border-color: #263d2b;
+    cursor: default;
+}
+
+.mineCell.flagged {
+    color: var(--bright);
+}
+
+.patchEntry {
+    border-left: 2px solid var(--green);
+    padding: 5px 0 5px 14px;
+    margin: 18px 0;
+}
+
+.patchVersion {
+    color: var(--bright);
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.patchDate {
+    color: var(--dim);
+    font-size: 11px;
+    margin: 5px 0;
+}
+
+@media (max-width: 420px) {
+    .mineGrid {
+        grid-template-columns: repeat(9, minmax(23px, 1fr));
+        gap: 2px;
+    }
+    .mineCell {
+        font-size: 11px;
+    }
+}
+
+/* ABOUT */
+
+.aboutSeal {
+    border: 1px solid var(--border);
+    display: inline-block;
+    padding: 25px;
+    margin: 15px;
+    color: var(--bright);
+    letter-spacing: 4px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: var(--dim);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 30px 0 10px;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+        letter-spacing: 3px;
+    }
+
+    .menuGrid {
+        grid-template-columns: 1fr;
+    }
+
+    input {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    #browserContent {
+        height: 380px;
+    }
+
+    .topbar {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SYSTEM HEADER -->
+
+<div class="topbar">
+    <span class="topbarName">ИВАН-СЕТЬ // IVAN-NET</span>
+    <span class="topbarStatus">● ALPHA BUILD ACTIVE</span>
+    <span class="topbarClock" id="clock">--:--:--</span>
+</div>
+
+
+<!-- HOME -->
+
+<div id="home" class="screen">
+
+    <div class="center">
+        <h1>ИВАН-СЕТЬ</h1>
+
+        <p class="dividerText">
+            ЧАСТНАЯ ИНФОРМАЦИОННАЯ СЕТЬ
+        </p>
+
+        <p class="systemText">
+            PRIVATE INFORMATION NETWORK
+        </p>
+
+        <p class="highlight">
+            SYSTEM VERSION 1.1 ALPHA
+        </p>
+    </div>
+
+    <hr>
+
+    <div class="panel">
+        <div class="panelTitle">
+            ГЛАВНОЕ МЕНЮ / MAIN MENU
+        </div>
+
+        <p>WELCOME, OPERATOR.</p>
+        <p class="systemText">
+            SELECT A SYSTEM MODULE TO CONTINUE.
+        </p>
+
+        <div class="menuGrid">
+
+            <div class="menuCard">
+                <div class="menuNumber">01 // MODULE</div>
+                <div class="menuName">ТЕРМИНАЛ</div>
+                <button onclick="showScreen('terminal')">
+                    OPEN TERMINAL
+                </button>
+            </div>
+
+            <div class="menuCard">
+                <div class="menuNumber">02 // MODULE</div>
+                <div class="menuName">БРАУЗЕР</div>
+                <button onclick="showScreen('browser')">
+                    OPEN BROWSER
+                </button>
+            </div>
+
+            <div class="menuCard">
+                <div class="menuNumber">03 // MODULE</div>
+                <div class="menuName">СЕТЬ</div>
+                <button onclick="showScreen('network')">
+                    NETWORK STATUS
+                </button>
+            </div>
+
+            <div class="menuCard">
+                <div class="menuNumber">04 // MODULE</div>
+                <div class="menuName">О СИСТЕМЕ</div>
+                <button onclick="showScreen('about')">
+                    ABOUT IVAN-NET
+                </button>
+            </div>
+
+            <div class="menuCard">
+                <div class="menuNumber">05 // MODULE</div>
+                <div class="menuName">АРКАДА</div>
+                <button onclick="showScreen('games')">
+                    OPEN ARCADE
+                </button>
+            </div>
+
+            <div class="menuCard">
+                <div class="menuNumber">06 // MODULE</div>
+                <div class="menuName">ЖУРНАЛ ОБНОВЛЕНИЙ</div>
+                <button onclick="showScreen('patches')">
+                    PATCH NOTES
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="center">
+        <p class="highlight">ДОСТУП РАЗРЕШЁН</p>
+        <p class="systemText">AUTHORIZED USERS ONLY</p>
+    </div>
+
+</div>
+
+
+<!-- TERMINAL -->
+
+<div id="terminal" class="screen">
+
+    <h1>СИСТЕМНЫЙ ТЕРМИНАЛ</h1>
+
+    <button class="backButton" onclick="showScreen('home')">
+        ← MAIN MENU
+    </button>
+
+    <div class="panel">
+
+        <div class="panelTitle">
+            КОМАНДНАЯ СТРОКА / COMMAND LINE
+        </div>
+
+        <div id="output">IVAN-NET TERMINAL v1.1 ALPHA
+СИСТЕМА ЗАПУЩЕНА
+SYSTEM INITIALIZED.
+
+Awaiting command...</div>
+
+        <hr>
+
+        <span class="terminalPrompt">
+            OPERATOR@IVAN-NET:~$
+        </span>
+
+        <input id="command" type="text"
+            autocomplete="off">
+
+        <button onclick="runCommand()">ENTER</button>
+
+        <p class="systemText">
+            TYPE HELP TO VIEW AVAILABLE COMMANDS.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- BROWSER -->
+
+<div id="browser" class="screen">
+
+    <h1>ИВАН-БРАУЗЕР</h1>
+
+    <button class="backButton" onclick="showScreen('home')">
+        ← MAIN MENU
+    </button>
+
+    <div class="panel">
+
+        <div class="searchHeader">
+            ИВАН-ПОИСК
+        </div>
+
+        <p class="systemText">
+            IVAN-NET SEARCH INTERFACE
+        </p>
+
+        <hr>
+
+        <p>SEARCH PROVIDER / ПОИСКОВАЯ СИСТЕМА</p>
+
+        <select id="provider">
+            <option value="bing">BING</option>
+            <option value="startpage">STARTPAGE</option>
+        </select>
+
+        <p>SEARCH QUERY / ПОИСКОВЫЙ ЗАПРОС</p>
+
+        <input id="searchInput" type="text"
+            placeholder="Enter search terms..."
+            autocomplete="off">
+
+        <button onclick="searchWeb()">SEARCH</button>
+        <button onclick="clearSearch()">CLEAR</button>
+
+        <p class="searchInfo" id="searchStatus">
+            SEARCH MODULE 1.1 ALPHA | DEFAULT: BING
+        </p>
+
+        <hr>
+
+        <p>АДРЕС / ADDRESS</p>
+
+        <input id="address" type="text"
+            placeholder="https://example.com"
+            autocomplete="off">
+
+        <button onclick="navigate()">GO</button>
+
+        <hr>
+
+        <div class="browserControls">
+            <button onclick="goBack()">BACK</button>
+            <button onclick="goForward()">FORWARD</button>
+            <button onclick="reloadPage()">RELOAD</button>
+            <button onclick="openExternal()">OPEN EXTERNALLY</button>
+            <button onclick="showError()">REPORT ERROR</button>
+        </div>
+
+    </div>
+
+    <div class="browserStatus" id="browserStatus">
+        BROWSER: STANDBY
+    </div>
+
+    <div id="browserContent">
+
+        <iframe id="webFrame"
+            src="about:blank"
+            title="IVAN-NET Browser"></iframe>
+
+        <div id="browserError">
+
+            <p class="errorTitle">
+                ОШИБКА ЗАГРУЗКИ / DISPLAY ERROR
+            </p>
+
+            <p>THE REQUESTED PAGE COULD NOT BE DISPLAYED INSIDE THIS WINDOW.</p>
+            <p class="systemText">Some websites block embedded viewing. Try OPEN EXTERNALLY to open the address in a new browser tab.</p>
+            <p class="systemText">REPORT ERROR opens this panel manually; the browser cannot reliably detect every embedded-page failure.</p>
+
+            <p>ВОЗМОЖНЫЕ ПРИЧИНЫ:</p>
+
+            <p>- Network restrictions</p>
+            <p>- Website embedding restrictions</p>
+            <p>- Connection failure</p>
+
+            <p class="systemText">
+                ERROR CODE: PAGE_DISPLAY_FAILURE
+            </p>
+
+            <button onclick="retryPage()">RETRY</button>
+            <button onclick="hideError()">RETURN TO PAGE</button>
+
+        </div>
+
+    </div>
+
+    <p class="footer">WEB MODULE 1.1 ALPHA // EXTERNAL INTERNET</p>
+
+</div>
+
+
+<!-- NETWORK -->
+
+<div id="network" class="screen">
+
+    <h1>ЧАСТНАЯ СЕТЬ</h1>
+
+    <button class="backButton" onclick="showScreen('home')">
+        ← MAIN MENU
+    </button>
+
+    <div class="panel">
+
+        <div class="panelTitle">
+            NETWORK STATUS / СОСТОЯНИЕ СЕТИ
+        </div>
+
+        <p>LOCAL SYSTEM: <span class="highlight">ONLINE</span></p>
+        <p>PRIVATE NETWORK: NOT CONFIGURED</p>
+        <p>AUTHORIZED USERS: 0</p>
+        <p>ENCRYPTION: NOT CONFIGURED</p>
+
+        <hr>
+
+        <p class="systemText">
+            NETWORK SERVICES ARE NOT YET ACTIVE.
+        </p>
+
+        <p class="systemText">
+            THIS MODULE IS CURRENTLY A PROTOTYPE.
+        </p>
+
+        <p class="systemText">
+            THIS STATIC WEBSITE DOES NOT PROVIDE PRIVATE NETWORKING, USER ACCOUNTS, OR ENCRYPTION.
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ARCADE / GAMES -->
+
+<div id="games" class="screen">
+    <h1>АРКАДА // ARCADE</h1>
+    <button class="backButton" onclick="showScreen('home')">← MAIN MENU</button>
+
+    <div class="panel">
+        <div class="panelTitle">ИГРОВОЙ МОДУЛЬ / GAME MODULE</div>
+        <p class="systemText">SELECT A GAME. KEYBOARD CONTROLS ARE SHOWN BELOW EACH GAME.</p>
+        <div class="gameTabs">
+            <button onclick="selectGame('snake')">01 // SNAKE</button>
+            <button onclick="selectGame('mines')">02 // MINESWEEPER</button>
+            <button onclick="selectGame('pong')">03 // PONG</button>
+        </div>
+
+        <div id="snakePanel" class="gamePanel active">
+            <h3>SNAKE.EXE</h3>
+            <p class="gameInfo">Move with ARROW KEYS or W A S D. Collect data packets. Avoid walls and yourself.</p>
+            <p class="highlight">SCORE: <span id="snakeScore">0</span> | BEST THIS SESSION: <span id="snakeBest">0</span></p>
+            <canvas id="snakeCanvas" class="gameCanvas" width="360" height="360"></canvas>
+            <div class="center">
+                <button onclick="startSnake()">START / RESTART</button>
+                <button onclick="pauseSnake()">PAUSE</button>
+            </div>
+            <p class="gameInfo center" id="snakeStatus">SYSTEM STANDBY — PRESS START</p>
+        </div>
+
+        <div id="minesPanel" class="gamePanel">
+            <h3>MINESWEEPER.EXE</h3>
+            <p class="gameInfo">Reveal every safe tile. Right-click (or long-press) to flag a suspected mine.</p>
+            <p class="highlight center">MINES LEFT: <span id="minesLeft">10</span></p>
+            <div id="mineGrid" class="mineGrid" aria-label="Minesweeper board"></div>
+            <div class="center">
+                <button onclick="newMinesweeper()">NEW FIELD</button>
+            </div>
+            <p class="gameInfo center" id="mineStatus">FIELD NOT INITIALIZED.</p>
+        </div>
+
+        <div id="pongPanel" class="gamePanel">
+            <h3>PONG.EXE</h3>
+            <p class="gameInfo">Player controls: W / S or ↑ / ↓. Defeat the system opponent.</p>
+            <p class="highlight center">PLAYER <span id="pongPlayerScore">0</span> : <span id="pongCpuScore">0</span> SYSTEM</p>
+            <canvas id="pongCanvas" class="gameCanvas" width="420" height="260"></canvas>
+            <div class="center">
+                <button onclick="startPong()">START / RESTART</button>
+                <button onclick="pausePong()">PAUSE</button>
+            </div>
+            <p class="gameInfo center" id="pongStatus">SYSTEM STANDBY — PRESS START</p>
+        </div>
+    </div>
+    <p class="footer">АРКАДА // LOCAL GAMES — NO ACCOUNT REQUIRED</p>
+</div>
+
+
+<!-- PATCH NOTES -->
+
+<div id="patches" class="screen">
+    <h1>ЖУРНАЛ ОБНОВЛЕНИЙ</h1>
+    <button class="backButton" onclick="showScreen('home')">← MAIN MENU</button>
+    <div class="panel">
+        <div class="panelTitle">IVAN-NET CHANGELOG / PATCH NOTES</div>
+        <p class="systemText">RELEASE HISTORY — OFFICIAL PROJECT BUILD NOTES</p>
+
+        <div class="patchEntry">
+            <div class="patchVersion">v1.1 ALPHA — ARCADE UPDATE</div>
+            <div class="patchDate">30 NOVEMBER 2026</div>
+            <ul>
+                <li>Added the АРКАДА / ARCADE games module.</li>
+                <li>Added Snake, Minesweeper, and Pong.</li>
+                <li>Added GAMES terminal command.</li>
+                <li>Added the Patch Notes screen and PATCHNOTES command.</li>
+                <li>Added this release-history section for future updates.</li>
+            </ul>
+        </div>
+
+        <div class="patchEntry">
+            <div class="patchVersion">v1.0 ALPHA — FIRST PUBLIC RELEASE</div>
+            <div class="patchDate">30 NOVEMBER 2026</div>
+            <ul>
+                <li>Published IVAN-NET on GitHub Pages.</li>
+                <li>Introduced the terminal, browser, network status, and About modules.</li>
+                <li>Added browser external-open option and system diagnostics.</li>
+                <li>Established the green CRT interface and responsive layout.</li>
+                <li>Network module remains a visual prototype; no private networking or encryption is active.</li>
+            </ul>
+        </div>
+
+        <p class="systemText">NEXT RELEASE: TO BE ANNOUNCED.</p>
+    </div>
+</div>
+
+
+<!-- ABOUT -->
+
+<div id="about" class="screen">
+
+    <h1>О СИСТЕМЕ</h1>
+
+    <button class="backButton" onclick="showScreen('home')">
+        ← ГЛАВНОЕ МЕНЮ
+    </button>
+
+    <div class="panel center">
+
+        <div class="aboutSeal">
+            ИВАН-СЕТЬ
+        </div>
+
+        <h2>ЧАСТНАЯ ИНФОРМАЦИОННАЯ СЕТЬ</h2>
+
+        <hr>
+
+        <p>РАЗРАБОТКА: АКТИВНА</p>
+
+        <p>ВЕРСИЯ: 1.1 ALPHA</p>
+
+        <p>СТАДИЯ: ОТКРЫТАЯ АЛЬФА-ВЕРСИЯ</p>
+
+        <p>ГОД ОСНОВАНИЯ: 2026</p>
+
+        <hr>
+
+        <p>СОЗДАНО ДЛЯ СВОИХ.</p>
+
+    </div>
+
+</div>
+
+
+<div class="footer">
+    ИВАН-СЕТЬ // IVAN-NET
+    <br>
+    VERSION 1.1 ALPHA // GITHUB PAGES BUILD
+</div>
+
+
+<script>
+
+// CLOCK
+
+function updateClock() {
+    document.getElementById('clock').textContent =
+        new Date().toLocaleTimeString();
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+// SCREEN NAVIGATION
+
+function showScreen(screen) {
+
+    document.querySelectorAll('.screen').forEach(
+        element => element.style.display = 'none'
+    );
+
+    document.getElementById(screen).style.display = 'block';
+
+    // Stop arcade timers when leaving the Games module.
+    if (screen !== 'games') {
+        if (typeof pauseSnake === 'function') pauseSnake();
+        if (typeof pausePong === 'function') pausePong();
+    }
+
+}
+
+
+// TERMINAL
+
+let commandHistory = [];
+let historyIndex = 0;
+
+function runCommand() {
+
+    const input = document.getElementById('command');
+    const output = document.getElementById('output');
+
+    const command = input.value.trim().toUpperCase();
+
+    if (!command) return;
+
+    commandHistory.push(command);
+    historyIndex = commandHistory.length;
+
+    let response = '';
+
+    switch(command) {
+
+        case 'HELP':
+            response = `
+AVAILABLE COMMANDS:
+
+HELP    - Show commands
+STATUS  - System status
+VERSION - Version information
+TIME    - Display local time
+ABOUT   - About IVAN-NET
+CLEAR   - Clear terminal
+HOME    - Return to main menu
+BROWSER - Open browser
+NETWORK - Network status
+GAMES - Open arcade games
+PATCHNOTES - View release history
+DIAGNOSTICS - Basic system check
+`;
+            break;
+
+        case 'STATUS':
+            response = `
+SYSTEM: ONLINE
+VERSION: 1.1 ALPHA
+BROWSER: AVAILABLE
+ARCADE: AVAILABLE
+PATCH NOTES: AVAILABLE
+NETWORK: NOT CONFIGURED
+SECURITY: PROTOTYPE
+`;
+            break;
+
+        case 'VERSION':
+            response = 'IVAN-NET SYSTEM VERSION 1.1 ALPHA';
+            break;
+
+        case 'TIME':
+            response = 'LOCAL TIME: ' +
+                new Date().toLocaleTimeString();
+            break;
+
+        case 'DIAGNOSTICS':
+            response = `
+IVAN-NET DIAGNOSTICS
+
+INTERFACE: OPERATIONAL
+TERMINAL: OPERATIONAL
+BROWSER MODULE: AVAILABLE
+ARCADE MODULE: AVAILABLE
+PATCH NOTES: AVAILABLE
+SEARCH PROVIDERS: BING / STARTPAGE
+PRIVATE NETWORK: NOT CONFIGURED
+ENCRYPTION: NOT CONFIGURED
+
+NOTE: This is a local interface check, not a security audit.
+`;
+            break;
+
+        case 'ABOUT':
+            response = `
+ИВАН-СЕТЬ
+ЧАСТНАЯ ИНФОРМАЦИОННАЯ СЕТЬ
+
+РАЗРАБОТКА: АКТИВНА
+ВЕРСИЯ: 1.1 ALPHA
+ГОД ОСНОВАНИЯ: 2026
+
+СОЗДАНО ДЛЯ СВОИХ.
+`;
+            break;
+
+        case 'CLEAR':
+            output.textContent = 'TERMINAL CLEARED.';
+            input.value = '';
+            return;
+
+        case 'HOME':
+            showScreen('home');
+            input.value = '';
+            return;
+
+        case 'BROWSER':
+            showScreen('browser');
+            input.value = '';
+            return;
+
+        case 'NETWORK':
+            showScreen('network');
+            input.value = '';
+            return;
+
+        case 'GAMES':
+            showScreen('games');
+            input.value = '';
+            return;
+
+        case 'PATCHNOTES':
+        case 'PATCHES':
+            showScreen('patches');
+            input.value = '';
+            return;
+
+        default:
+            response = 'ОШИБКА / ERROR: UNKNOWN COMMAND';
+    }
+
+    output.textContent +=
+        '\n\nOPERATOR@IVAN-NET:~$ ' +
+        command + '\n' + response;
+
+    input.value = '';
+}
+
+
+// TERMINAL KEYBOARD CONTROLS
+
+document.getElementById('command')
+.addEventListener('keydown', function(event) {
+
+    if(event.key === 'Enter') {
+        runCommand();
+    }
+
+    if(event.key === 'ArrowUp') {
+
+        event.preventDefault();
+
+        if(historyIndex > 0) {
+            historyIndex--;
+            this.value = commandHistory[historyIndex];
+        }
+
+    }
+
+    if(event.key === 'ArrowDown') {
+
+        event.preventDefault();
+
+        if(historyIndex < commandHistory.length - 1) {
+            historyIndex++;
+            this.value = commandHistory[historyIndex];
+        } else {
+            historyIndex = commandHistory.length;
+            this.value = '';
+        }
+
+    }
+
+});
+
+
+
+// ARCADE GAME NAVIGATION
+
+function selectGame(game) {
+    document.querySelectorAll('.gamePanel').forEach(panel => panel.classList.remove('active'));
+    const panel = document.getElementById(game + 'Panel');
+    if (panel) panel.classList.add('active');
+    if (game !== 'snake') pauseSnake();
+    if (game !== 'pong') pausePong();
+}
+
+
+// SNAKE
+
+const snakeCanvas = document.getElementById('snakeCanvas');
+const snakeCtx = snakeCanvas.getContext('2d');
+const snakeCell = 18;
+let snake = [];
+let snakeFood = { x: 10, y: 10 };
+let snakeDirection = { x: 1, y: 0 };
+let snakeNextDirection = { x: 1, y: 0 };
+let snakeTimer = null;
+let snakeScore = 0;
+let snakeBest = 0;
+let snakeRunning = false;
+
+function drawSnake() {
+    snakeCtx.fillStyle = '#030704';
+    snakeCtx.fillRect(0, 0, 360, 360);
+    snakeCtx.strokeStyle = '#142b19';
+    for (let i = 0; i <= 20; i++) {
+        snakeCtx.beginPath();
+        snakeCtx.moveTo(i * snakeCell, 0);
+        snakeCtx.lineTo(i * snakeCell, 360);
+        snakeCtx.moveTo(0, i * snakeCell);
+        snakeCtx.lineTo(360, i * snakeCell);
+        snakeCtx.stroke();
+    }
+    snakeCtx.fillStyle = '#b0ffc0';
+    snakeCtx.fillRect(snakeFood.x * snakeCell + 4, snakeFood.y * snakeCell + 4, 10, 10);
+    snake.forEach((part, index) => {
+        snakeCtx.fillStyle = index === 0 ? '#b0ffc0' : '#79df91';
+        snakeCtx.fillRect(part.x * snakeCell + 1, part.y * snakeCell + 1, 16, 16);
+    });
+}
+
+function startSnake() {
+    clearInterval(snakeTimer);
+    snake = [{ x: 9, y: 10 }, { x: 8, y: 10 }, { x: 7, y: 10 }];
+    snakeDirection = { x: 1, y: 0 };
+    snakeNextDirection = { x: 1, y: 0 };
+    snakeScore = 0;
+    snakeFood = { x: 15, y: 10 };
+    snakeRunning = true;
+    document.getElementById('snakeScore').textContent = '0';
+    document.getElementById('snakeStatus').textContent = 'RUNNING — ARROWS / W A S D';
+    placeSnakeFood();
+    drawSnake();
+    snakeTimer = setInterval(snakeStep, 125);
+}
+
+function placeSnakeFood() {
+    do {
+        snakeFood = { x: Math.floor(Math.random() * 20), y: Math.floor(Math.random() * 20) };
+    } while (snake.some(part => part.x === snakeFood.x && part.y === snakeFood.y));
+}
+
+function snakeStep() {
+    snakeDirection = snakeNextDirection;
+    const head = { x: snake[0].x + snakeDirection.x, y: snake[0].y + snakeDirection.y };
+    const hitWall = head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 20;
+    const hitSelf = snake.some(part => part.x === head.x && part.y === head.y);
+    if (hitWall || hitSelf) {
+        pauseSnake();
+        document.getElementById('snakeStatus').textContent = 'GAME OVER — SCORE ' + snakeScore + '. PRESS START TO RETRY.';
+        return;
+    }
+    snake.unshift(head);
+    if (head.x === snakeFood.x && head.y === snakeFood.y) {
+        snakeScore++;
+        snakeBest = Math.max(snakeBest, snakeScore);
+        document.getElementById('snakeScore').textContent = snakeScore;
+        document.getElementById('snakeBest').textContent = snakeBest;
+        placeSnakeFood();
+    } else {
+        snake.pop();
+    }
+    drawSnake();
+}
+
+function pauseSnake() {
+    clearInterval(snakeTimer);
+    snakeTimer = null;
+    if (snakeRunning) document.getElementById('snakeStatus').textContent = 'PAUSED.';
+    snakeRunning = false;
+}
+
+document.addEventListener('keydown', function(event) {
+    const keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd'];
+    if (!keys.includes(event.key)) return;
+    if (!document.getElementById('games').style.display || document.getElementById('games').style.display === 'none') return;
+    if (!document.getElementById('snakePanel').classList.contains('active')) return;
+    const directions = {
+        ArrowUp: { x: 0, y: -1 }, w: { x: 0, y: -1 },
+        ArrowDown: { x: 0, y: 1 }, s: { x: 0, y: 1 },
+        ArrowLeft: { x: -1, y: 0 }, a: { x: -1, y: 0 },
+        ArrowRight: { x: 1, y: 0 }, d: { x: 1, y: 0 }
+    };
+    const next = directions[event.key];
+    if (next.x !== -snakeDirection.x || next.y !== -snakeDirection.y) {
+        snakeNextDirection = next;
+        if (event.key.startsWith('Arrow')) event.preventDefault();
+    }
+});
+
+drawSnake();
+
+
+// MINESWEEPER
+
+const mineSize = 9;
+const mineCount = 10;
+let mineBoard = [];
+let mineGameOver = false;
+let mineFlags = 0;
+let mineRevealed = 0;
+
+function newMinesweeper() {
+    mineBoard = Array.from({ length: mineSize * mineSize }, () => ({
+        mine: false, revealed: false, flagged: false, adjacent: 0
+    }));
+    mineGameOver = false;
+    mineFlags = 0;
+    mineRevealed = 0;
+    let placed = 0;
+    while (placed < mineCount) {
+        const index = Math.floor(Math.random() * mineBoard.length);
+        if (!mineBoard[index].mine) {
+            mineBoard[index].mine = true;
+            placed++;
+        }
+    }
+    mineBoard.forEach((cell, index) => {
+        const x = index % mineSize, y = Math.floor(index / mineSize);
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            if (!dx && !dy) continue;
+            const nx = x + dx, ny = y + dy;
+            if (nx >= 0 && nx < mineSize && ny >= 0 && ny < mineSize &&
+                mineBoard[ny * mineSize + nx].mine) cell.adjacent++;
+        }
+    });
+    document.getElementById('mineStatus').textContent = 'FIELD READY. LEFT-CLICK TO SCAN; RIGHT-CLICK TO FLAG.';
+    renderMinesweeper();
+}
+
+function renderMinesweeper() {
+    const grid = document.getElementById('mineGrid');
+    grid.innerHTML = '';
+    mineBoard.forEach((cell, index) => {
+        const button = document.createElement('button');
+        button.className = 'mineCell' + (cell.revealed ? ' revealed' : '') + (cell.flagged ? ' flagged' : '');
+        button.textContent = cell.flagged ? '⚑' : (cell.revealed ? (cell.mine ? '✹' : (cell.adjacent || '')) : '');
+        button.setAttribute('aria-label', 'Tile ' + (index + 1));
+        if (cell.revealed && cell.adjacent) button.style.color = '#b0ffc0';
+        button.disabled = cell.revealed || mineGameOver;
+        button.addEventListener('click', () => revealMineCell(index));
+        button.addEventListener('contextmenu', event => {
+            event.preventDefault();
+            toggleMineFlag(index);
+        });
+        grid.appendChild(button);
+    });
+    document.getElementById('minesLeft').textContent = mineCount - mineFlags;
+}
+
+function toggleMineFlag(index) {
+    if (mineGameOver || mineBoard[index].revealed) return;
+    if (!mineBoard[index].flagged && mineFlags >= mineCount) return;
+    mineBoard[index].flagged = !mineBoard[index].flagged;
+    mineFlags += mineBoard[index].flagged ? 1 : -1;
+    renderMinesweeper();
+}
+
+function revealMineCell(index) {
+    if (mineGameOver || mineBoard[index].revealed || mineBoard[index].flagged) return;
+    const cell = mineBoard[index];
+    cell.revealed = true;
+    if (cell.mine) {
+        mineGameOver = true;
+        mineBoard.forEach(item => { if (item.mine) item.revealed = true; });
+        document.getElementById('mineStatus').textContent = 'FIELD FAILURE — MINE DETONATED. START A NEW FIELD.';
+        renderMinesweeper();
+        return;
+    }
+    mineRevealed++;
+    if (cell.adjacent === 0) {
+        const x = index % mineSize, y = Math.floor(index / mineSize);
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            const nx = x + dx, ny = y + dy;
+            if (nx >= 0 && nx < mineSize && ny >= 0 && ny < mineSize) {
+                const neighbor = ny * mineSize + nx;
+                if (!mineBoard[neighbor].mine && !mineBoard[neighbor].revealed) revealMineCell(neighbor);
+            }
+        }
+    }
+    if (mineRevealed === mineSize * mineSize - mineCount) {
+        mineGameOver = true;
+        document.getElementById('mineStatus').textContent = 'FIELD CLEARED — ALL SAFE TILES IDENTIFIED.';
+    }
+    renderMinesweeper();
+}
+
+newMinesweeper();
+
+
+// PONG
+
+const pongCanvas = document.getElementById('pongCanvas');
+const pongCtx = pongCanvas.getContext('2d');
+let pongPlayerY = 105, pongCpuY = 105;
+let pongBall = { x: 210, y: 130, vx: 3, vy: 2 };
+let pongPlayerScore = 0, pongCpuScore = 0;
+let pongTimer = null, pongRunning = false;
+let pongKeys = {};
+
+function drawPong() {
+    pongCtx.fillStyle = '#030704';
+    pongCtx.fillRect(0, 0, 420, 260);
+    pongCtx.strokeStyle = '#34553b';
+    pongCtx.setLineDash([6, 7]);
+    pongCtx.beginPath(); pongCtx.moveTo(210, 0); pongCtx.lineTo(210, 260); pongCtx.stroke();
+    pongCtx.setLineDash([]);
+    pongCtx.fillStyle = '#79df91';
+    pongCtx.fillRect(14, pongPlayerY, 8, 50);
+    pongCtx.fillRect(398, pongCpuY, 8, 50);
+    pongCtx.fillStyle = '#b0ffc0';
+    pongCtx.fillRect(pongBall.x - 5, pongBall.y - 5, 10, 10);
+}
+
+function startPong() {
+    clearInterval(pongTimer);
+    pongPlayerY = 105; pongCpuY = 105;
+    pongBall = { x: 210, y: 130, vx: Math.random() > 0.5 ? 3 : -3, vy: 2 };
+    pongPlayerScore = 0; pongCpuScore = 0;
+    pongRunning = true;
+    updatePongScore();
+    document.getElementById('pongStatus').textContent = 'MATCH ACTIVE — W / S OR ARROW KEYS';
+    drawPong();
+    pongTimer = setInterval(pongStep, 20);
+}
+
+function updatePongScore() {
+    document.getElementById('pongPlayerScore').textContent = pongPlayerScore;
+    document.getElementById('pongCpuScore').textContent = pongCpuScore;
+}
+
+function pongStep() {
+    if (pongKeys.ArrowUp || pongKeys.w) pongPlayerY -= 5;
+    if (pongKeys.ArrowDown || pongKeys.s) pongPlayerY += 5;
+    pongPlayerY = Math.max(0, Math.min(210, pongPlayerY));
+    pongCpuY += (pongBall.y - (pongCpuY + 25)) * 0.075;
+    pongCpuY = Math.max(0, Math.min(210, pongCpuY));
+
+    pongBall.x += pongBall.vx;
+    pongBall.y += pongBall.vy;
+    if (pongBall.y <= 5 || pongBall.y >= 255) pongBall.vy *= -1;
+    if (pongBall.x <= 22 && pongBall.y >= pongPlayerY && pongBall.y <= pongPlayerY + 50) {
+        pongBall.vx = Math.abs(pongBall.vx) * 1.04;
+        pongBall.vy += (pongBall.y - (pongPlayerY + 25)) * 0.06;
+    }
+    if (pongBall.x >= 398 && pongBall.y >= pongCpuY && pongBall.y <= pongCpuY + 50) {
+        pongBall.vx = -Math.abs(pongBall.vx) * 1.04;
+        pongBall.vy += (pongBall.y - (pongCpuY + 25)) * 0.06;
+    }
+    if (pongBall.x < 0) { pongCpuScore++; resetPongBall(1); }
+    if (pongBall.x > 420) { pongPlayerScore++; resetPongBall(-1); }
+    updatePongScore();
+    if (pongPlayerScore >= 5 || pongCpuScore >= 5) {
+        pausePong();
+        document.getElementById('pongStatus').textContent =
+            pongPlayerScore >= 5 ? 'VICTORY — PLAYER WINS.' : 'SYSTEM WINS — TRY AGAIN.';
+    }
+    drawPong();
+}
+
+function resetPongBall(direction) {
+    pongBall = { x: 210, y: 130, vx: 3 * direction, vy: Math.random() * 3 - 1.5 };
+}
+
+function pausePong() {
+    clearInterval(pongTimer);
+    pongTimer = null;
+    if (pongRunning) document.getElementById('pongStatus').textContent = 'MATCH PAUSED.';
+    pongRunning = false;
+}
+
+document.addEventListener('keydown', event => {
+    if (['ArrowUp', 'ArrowDown', 'w', 's'].includes(event.key)) {
+        pongKeys[event.key] = true;
+        if (document.getElementById('games').style.display !== 'none' &&
+            document.getElementById('pongPanel').classList.contains('active') &&
+            event.key.startsWith('Arrow')) event.preventDefault();
+    }
+});
+document.addEventListener('keyup', event => { pongKeys[event.key] = false; });
+drawPong();
+
+
+// SEARCH PROVIDERS
+
+function searchWeb() {
+
+    const input = document.getElementById('searchInput');
+    const provider = document.getElementById('provider').value;
+    const query = input.value.trim();
+
+    if(!query) {
+        document.getElementById('searchStatus').textContent =
+            'ERROR: PLEASE ENTER A SEARCH QUERY.';
+        return;
+    }
+
+    let searchURL = '';
+
+    if(provider === 'bing') {
+        searchURL =
+            'https://www.bing.com/search?q=' +
+            encodeURIComponent(query);
+    }
+
+    if(provider === 'startpage') {
+        searchURL =
+            'https://www.startpage.com/do/dsearch?q=' +
+            encodeURIComponent(query) +
+            '&cat=web&language=english';
+    }
+
+    document.getElementById('address').value = searchURL;
+
+    document.getElementById('searchStatus').textContent =
+        'SEARCH REQUEST: ' + provider.toUpperCase();
+
+    loadPage(searchURL);
+
+}
+
+
+function clearSearch() {
+
+    document.getElementById('searchInput').value = '';
+
+    document.getElementById('searchStatus').textContent =
+        'SEARCH MODULE 1.1 ALPHA | DEFAULT: BING';
+
+}
+
+
+document.getElementById('searchInput')
+.addEventListener('keydown', function(event) {
+
+    if(event.key === 'Enter') {
+        searchWeb();
+    }
+
+});
+
+
+// BROWSER NAVIGATION
+
+let currentPageUrl = '';
+
+function navigate() {
+
+    const address = document.getElementById('address');
+    let url = address.value.trim();
+
+    if(!url) return;
+
+    if(!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+    }
+
+    try {
+
+        const parsed = new URL(url);
+
+        if(!['http:', 'https:'].includes(parsed.protocol)) {
+            throw new Error('Invalid protocol');
+        }
+
+        address.value = parsed.href;
+        loadPage(parsed.href);
+
+    } catch(error) {
+        showError();
+    }
+
+}
+
+
+function loadPage(url) {
+
+    currentPageUrl = url;
+    const frame = document.getElementById('webFrame');
+
+    document.getElementById('browserError').style.display = 'none';
+    frame.style.display = 'block';
+
+    frame.src = url;
+
+    document.getElementById('browserStatus').textContent =
+        'LOADING: ' + url;
+
+}
+
+
+function openExternal() {
+
+    if(!currentPageUrl) {
+        document.getElementById('browserStatus').textContent =
+            'NO PAGE ADDRESS TO OPEN.';
+        return;
+    }
+
+    window.open(currentPageUrl, '_blank', 'noopener,noreferrer');
+
+    document.getElementById('browserStatus').textContent =
+        'EXTERNAL OPEN REQUEST SENT. CHECK YOUR NEW TAB.';
+}
+
+
+// ERROR DISPLAY
+
+function showError() {
+
+    document.getElementById('webFrame').style.display = 'none';
+    document.getElementById('browserError').style.display = 'block';
+
+    document.getElementById('browserStatus').textContent =
+        'DISPLAY ERROR REPORTED';
+
+}
+
+
+function hideError() {
+
+    document.getElementById('browserError').style.display = 'none';
+    document.getElementById('webFrame').style.display = 'block';
+
+}
+
+
+function retryPage() {
+
+    const frame = document.getElementById('webFrame');
+
+    document.getElementById('browserError').style.display = 'none';
+    frame.style.display = 'block';
+
+    if(frame.src !== 'about:blank') {
+        frame.src = frame.src;
+    }
+
+    document.getElementById('browserStatus').textContent =
+        'RETRYING PAGE...';
+
+}
+
+
+// BROWSER CONTROLS
+
+function goBack() {
+
+    try {
+        document.getElementById('webFrame')
+            .contentWindow.history.back();
+    } catch(error) {
+        document.getElementById('browserStatus').textContent =
+            'BROWSER HISTORY UNAVAILABLE';
+    }
+
+}
+
+
+function goForward() {
+
+    try {
+        document.getElementById('webFrame')
+            .contentWindow.history.forward();
+    } catch(error) {
+        document.getElementById('browserStatus').textContent =
+            'BROWSER HISTORY UNAVAILABLE';
+    }
+
+}
+
+
+function reloadPage() {
+
+    const frame = document.getElementById('webFrame');
+
+    if(frame.src !== 'about:blank') {
+        frame.src = frame.src;
+
+        document.getElementById('browserStatus').textContent =
+            'RELOADING PAGE...';
+    }
+
+}
+
+
+// ADDRESS BAR ENTER KEY
+
+document.getElementById('address')
+.addEventListener('keydown', function(event) {
+
+    if(event.key === 'Enter') {
+        navigate();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
