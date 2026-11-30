@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080e09">
+<meta name="description" content="IVAN-NET — Soviet-styled green CRT terminal environment. Version 1.2 Alpha.">
+<title>ИВАН-СЕТЬ | IVAN-NET — v1.2 ALPHA</title>
+<style>
+:root{--bg:#080e09;--surface:#101b12;--panel:#142318;--green:#79df91;--bright:#b0ffc0;--dim:#62866b;--border:#34553b;--shadow:rgba(83,255,119,.08)}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;padding:clamp(9px,2.5vw,22px);background:var(--bg);color:var(--green);font-family:"Courier New",monospace;min-height:100vh}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;background:repeating-linear-gradient(to bottom,transparent 0,rgba(0,0,0,.08) 1px,transparent 3px);opacity:.35}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;box-shadow:inset 0 0 100px rgba(0,0,0,.65)}
+h1{text-align:center;letter-spacing:clamp(2px,1vw,6px);font-size:clamp(20px,4vw,30px);color:var(--bright);text-shadow:0 0 12px var(--shadow);overflow-wrap:anywhere}
+h2{letter-spacing:3px}h3{letter-spacing:2px;font-size:15px}p{line-height:1.5}
+.center{text-align:center}hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:11px 14px;border:1px solid var(--border);background:var(--surface);font-size:12px;margin-bottom:20px}
+.topbarName{color:var(--bright);letter-spacing:2px}.topbarStatus{color:var(--green)}.topbarClock{color:var(--dim)}
+.screen{display:none;max-width:1100px;margin:auto}#home{display:block}
+.panel{border:1px solid var(--border);background:var(--surface);padding:clamp(12px,2.5vw,18px);margin:14px 0;box-shadow:0 0 18px var(--shadow);min-width:0}
+.panelTitle{color:var(--bright);letter-spacing:2px;font-size:14px;margin-bottom:14px}
+.systemText,.gameInfo{color:var(--dim);font-size:12px;line-height:1.7}.highlight{color:var(--bright)}.dividerText{color:var(--dim);font-size:11px;letter-spacing:2px}
+button,select{background:#15291a;color:var(--green);border:1px solid var(--border);padding:11px 13px;font-family:inherit;font-size:12px;letter-spacing:1px;cursor:pointer;margin:3px;min-height:42px;touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--bright);outline-offset:2px}
+button:hover{background:#24432b;border-color:var(--bright);color:var(--bright);box-shadow:0 0 10px var(--shadow)}
+button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:not-allowed}
+.backButton{margin:0 0 12px}.menuGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.menuCard{background:var(--panel);border:1px solid var(--border);padding:17px;min-height:120px}
+.menuNumber{color:var(--dim);font-size:12px}.menuName{color:var(--bright);letter-spacing:2px;margin:12px 0}.menuCard button{width:100%;margin:0}
+input{background:var(--bg);color:var(--bright);border:1px solid var(--border);padding:12px;font-family:inherit;width:100%;min-width:0}
+input::placeholder{color:#526d57}input:focus{outline:1px solid var(--green);box-shadow:0 0 10px var(--shadow)}
+#output{white-space:pre-wrap;line-height:1.7;min-height:180px;font-size:13px;overflow-wrap:anywhere}.terminalPrompt{color:var(--bright)}
+/* Browser */
+.browserToolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.browserToolbar button{margin:0}
+.addressRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.addressRow button{margin:0}
+.browserStatus{color:var(--dim);font-size:11px;border-left:2px solid var(--green);padding:9px 12px;background:var(--surface);margin:10px 0;overflow-wrap:anywhere}
+.browserTabs{display:flex;gap:5px;overflow-x:auto;padding:4px 0 9px}
+.browserTab{white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.browserTab.active{background:#24432b;border-color:var(--bright);color:var(--bright)}
+.browserTools{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.browserTools button{margin:0}
+#browserContent{border:1px solid var(--border);width:100%;height:clamp(420px,68vh,780px);min-height:360px;background:white;position:relative}
+#webFrame{width:100%;height:100%;border:0;background:white}
+#browserError{display:none;background:var(--surface);padding:clamp(16px,4vw,28px);height:100%;line-height:1.8;overflow:auto}
+.errorTitle{color:var(--bright);font-size:18px}
+.browserGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.browserList{max-height:180px;overflow:auto;border:1px solid var(--border);padding:7px}
+.browserList button{display:block;width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:3px 0}
+.smallNote{font-size:11px;color:var(--dim);line-height:1.6}
+/* Arcade */
+.gameTabs{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.gamePanel{display:none;border:1px solid var(--border);background:var(--bg);padding:14px;margin-top:12px}.gamePanel.active{display:block}
+.gameCanvas{display:block;width:min(100%,420px);height:auto;margin:14px auto;background:#030704;border:1px solid var(--green);image-rendering:pixelated;touch-action:none}
+.mineGrid{display:grid;grid-template-columns:repeat(9,minmax(0,36px));gap:3px;justify-content:center;margin:16px auto;touch-action:pan-y}
+.mineCell{width:100%;aspect-ratio:1;min-width:0;margin:0;padding:0;font-size:13px;font-weight:bold}
+.mineCell.revealed{background:#0b130d;border-color:#263d2b;cursor:default}.mineCell.flagged{color:var(--bright)}
+.gamePad{display:grid;grid-template-columns:repeat(3,52px);justify-content:center;gap:5px;margin:10px auto}
+.gamePad button{margin:0}.gamePad .empty{visibility:hidden}
+.patchEntry{border-left:2px solid var(--green);padding:5px 0 5px 14px;margin:18px 0}
+.patchVersion{color:var(--bright);letter-spacing:2px;font-weight:bold}.patchDate{color:var(--dim);font-size:11px;margin:5px 0}
+.footer{text-align:center;color:var(--dim);font-size:10px;letter-spacing:2px;margin:26px 0 10px}
+@media(max-width:650px){.menuGrid{grid-template-columns:1fr}.browserGrid{grid-template-columns:1fr}.browserToolbar{grid-template-columns:repeat(3,minmax(0,1fr))}.browserToolbar button{padding:10px 5px;font-size:10px}#browserContent{height:62vh;min-height:360px}.topbar{font-size:10px}.mineGrid{grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;max-width:340px;width:100%}.mineCell{font-size:11px;padding:0;min-height:0}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="topbarName">ИВАН-СЕТЬ // IVAN-NET</span><span class="topbarStatus">● ALPHA BUILD ACTIVE</span><span class="topbarClock" id="clock">--:--:--</span></div>
+
+<!-- HOME: FOUR MODULES ONLY -->
+<section id="home" class="screen">
+ <div class="center"><h1>ИВАН-СЕТЬ</h1><p class="dividerText">ЧАСТНАЯ ИНФОРМАЦИОННАЯ СЕТЬ</p><p class="systemText">PRIVATE INFORMATION NETWORK</p><p class="highlight">SYSTEM VERSION 1.2 ALPHA</p></div>
+ <hr><div class="panel"><div class="panelTitle">ГЛАВНОЕ МЕНЮ / MAIN MENU</div><p>WELCOME, OPERATOR.</p><p class="systemText">SELECT A SYSTEM MODULE TO CONTINUE.</p>
+  <div class="menuGrid">
+   <div class="menuCard"><div class="menuNumber">01 // MODULE</div><div class="menuName">ТЕРМИНАЛ</div><button onclick="showScreen('terminal')">OPEN TERMINAL</button></div>
+   <div class="menuCard"><div class="menuNumber">02 // MODULE</div><div class="menuName">БРАУЗЕР</div><button onclick="showScreen('browser')">OPEN BROWSER</button></div>
+   <div class="menuCard"><div class="menuNumber">03 // MODULE</div><div class="menuName">АРКАДА</div><button onclick="showScreen('games')">OPEN ARCADE</button></div>
+   <div class="menuCard"><div class="menuNumber">04 // MODULE</div><div class="menuName">ЖУРНАЛ ОБНОВЛЕНИЙ</div><button onclick="showScreen('patches')">PATCH NOTES</button></div>
+  </div>
+ </div><div class="center"><p class="highlight">ДОСТУП РАЗРЕШЁН</p><p class="systemText">AUTHORIZED USERS ONLY</p></div>
+</section>
+
+<section id="terminal" class="screen">
+ <h1>СИСТЕМНЫЙ ТЕРМИНАЛ</h1><button class="backButton" onclick="showScreen('home')">← MAIN MENU</button>
+ <div class="panel"><div class="panelTitle">КОМАНДНАЯ СТРОКА / COMMAND LINE</div>
+  <div id="output">IVAN-NET TERMINAL v1.2 ALPHA
+СИСТЕМА ЗАПУЩЕНА
+SYSTEM INITIALIZED.
+
+Awaiting command...</div><hr><label class="terminalPrompt" for="command">OPERATOR@IVAN-NET:~$</label>
+  <div class="addressRow"><input id="command" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button onclick="runCommand()">ENTER</button></div>
+  <p class="systemText">TYPE HELP TO VIEW AVAILABLE COMMANDS. ARROW UP/DOWN: COMMAND HISTORY.</p>
+ </div>
+</section>
+
+<section id="browser" class="screen">
+ <h1>ИВАН-БРАУЗЕР</h1><button class="backButton" onclick="showScreen('home')">← MAIN MENU</button>
+ <div class="panel">
+  <div class="searchHeader highlight">ИВАН-ПОИСК</div><p class="systemText">IVAN-NET BROWSER INTERFACE // MOBILE-READY LAYOUT</p><hr>
+  <div class="browserTabs" id="browserTabs" aria-label="Browser tabs"></div>
+  <div class="addressRow"><input id="address" type="text" inputmode="url" placeholder="Enter URL or search terms..." autocomplete="off" spellcheck="false" aria-label="Address bar"><button onclick="navigate()">GO</button></div>
+  <div class="browserToolbar">
+   <button onclick="goBack()">◀ BACK</button><button onclick="goForward()">FORWARD ▶</button><button onclick="reloadPage()">↻ RELOAD</button>
+   <button onclick="newTab()">+ NEW TAB</button><button onclick="closeTab()">× CLOSE TAB</button><button onclick="showError()">PAGE NOT DISPLAYING?</button>
+  </div>
+  <div class="browserTools">
+   <select id="provider" aria-label="Search provider"><option value="bing">BING SEARCH</option><option value="startpage">STARTPAGE SEARCH</option></select>
+   <button onclick="searchWeb()">SEARCH</button><button onclick="bookmarkCurrent()">☆ BOOKMARK</button><button onclick="showBrowserHome()">HOME PAGE</button>
+  </div>
+  <div class="browserStatus" id="browserStatus" role="status" aria-live="polite">BROWSER: STANDBY — ENTER A URL OR SEARCH QUERY.</div>
+  <div class="smallNote">Some websites prohibit embedded display. Ivan-Net cannot bypass those restrictions or reliably detect every blocked page. If a page does not appear, use “PAGE NOT DISPLAYING?” and choose the device-browser fallback only if you want it.</div>
+ </div>
+ <div id="browserContent">
+  <iframe id="webFrame" src="about:blank" title="IVAN-NET Browser" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
+  <div id="browserError"><p class="errorTitle">ОШИБКА ЗАГРУЗКИ / DISPLAY ERROR</p>
+   <p>THIS PAGE MAY NOT BE AVAILABLE INSIDE THE IVAN-NET WINDOW.</p>
+   <p class="systemText">The website may block embedded viewing, or the connection may have failed. This interface cannot confirm the exact cause.</p>
+   <p class="systemText">The page remains inside Ivan-Net unless you choose the external fallback below.</p>
+   <button onclick="openInDeviceBrowser()">OPEN IN DEVICE BROWSER</button><button onclick="retryPage()">RETRY INSIDE IVAN-NET</button><button onclick="hideError()">RETURN TO PAGE</button>
+  </div>
+ </div>
+ <div class="panel browserGrid">
+  <div><div class="panelTitle">BOOKMARKS / ЗАКЛАДКИ</div><div class="browserList" id="bookmarkList"></div></div>
+  <div><div class="panelTitle">RECENT HISTORY / ИСТОРИЯ</div><div class="browserList" id="historyList"></div><button onclick="clearBrowserHistory()">CLEAR HISTORY</button></div>
+ </div>
+ <p class="footer">WEB MODULE 1.2 ALPHA // EMBEDDED WEB VIEW</p>
+</section>
+
+<section id="games" class="screen">
+ <h1>АРКАДА // ARCADE</h1><button class="backButton" onclick="showScreen('home')">← MAIN MENU</button>
+ <div class="panel"><div class="panelTitle">ИГРОВОЙ МОДУЛЬ / GAME MODULE</div><p class="systemText">SELECT A GAME. KEYBOARD AND TOUCH CONTROLS ARE SUPPORTED WHERE AVAILABLE.</p>
+  <div class="gameTabs"><button onclick="selectGame('snake')">01 // SNAKE</button><button onclick="selectGame('mines')">02 // MINESWEEPER</button><button onclick="selectGame('pong')">03 // PONG</button></div>
+  <div id="snakePanel" class="gamePanel active"><h3>SNAKE.EXE</h3><p class="gameInfo">ARROW KEYS / W A S D OR TOUCH PAD. COLLECT DATA PACKETS.</p><p class="highlight">SCORE: <span id="snakeScore">0</span> | BEST THIS SESSION: <span id="snakeBest">0</span></p><canvas id="snakeCanvas" class="gameCanvas" width="360" height="360"></canvas><div class="center"><button onclick="startSnake()">START / RESTART</button><button onclick="pauseSnake()">PAUSE</button></div><div class="gamePad"><button class="empty" tabindex="-1"> </button><button onclick="snakeTurn(0,-1)">▲</button><button class="empty" tabindex="-1"> </button><button onclick="snakeTurn(-1,0)">◀</button><button onclick="snakeTurn(0,1)">▼</button><button onclick="snakeTurn(1,0)">▶</button></div><p class="gameInfo center" id="snakeStatus">SYSTEM STANDBY — PRESS START</p></div>
+  <div id="minesPanel" class="gamePanel"><h3>MINESWEEPER.EXE</h3><p class="gameInfo">TAP TO REVEAL. RIGHT-CLICK OR PRESS AND HOLD TO FLAG A SUSPECTED MINE.</p><p class="highlight center">MINES LEFT: <span id="minesLeft">10</span></p><div id="mineGrid" class="mineGrid" aria-label="Minesweeper board"></div><div class="center"><button onclick="newMinesweeper()">NEW FIELD</button></div><p class="gameInfo center" id="mineStatus">FIELD NOT INITIALIZED.</p></div>
+  <div id="pongPanel" class="gamePanel"><h3>PONG.EXE</h3><p class="gameInfo">W / S OR ARROWS. ON TOUCHSCREENS, USE THE PAD BELOW.</p><p class="highlight center">PLAYER <span id="pongPlayerScore">0</span> : <span id="pongCpuScore">0</span> SYSTEM</p><canvas id="pongCanvas" class="gameCanvas" width="420" height="260"></canvas><div class="center"><button onclick="startPong()">START / RESTART</button><button onclick="pausePong()">PAUSE</button></div><div class="gamePad"><button class="empty" tabindex="-1"> </button><button onpointerdown="setPongTouch(-1)" onpointerup="setPongTouch(0)" onpointerleave="setPongTouch(0)">▲</button><button class="empty" tabindex="-1"> </button><button class="empty" tabindex="-1"> </button><button onpointerdown="setPongTouch(1)" onpointerup="setPongTouch(0)" onpointerleave="setPongTouch(0)">▼</button><button class="empty" tabindex="-1"> </button></div><p class="gameInfo center" id="pongStatus">SYSTEM STANDBY — PRESS START</p></div>
+ </div><p class="footer">АРКАДА // LOCAL GAMES — NO ACCOUNT REQUIRED</p>
+</section>
+
+<section id="patches" class="screen">
+ <h1>ЖУРНАЛ ОБНОВЛЕНИЙ</h1><button class="backButton" onclick="showScreen('home')">← MAIN MENU</button>
+ <div class="panel"><div class="panelTitle">IVAN-NET CHANGELOG / PATCH NOTES</div><p class="systemText">PROJECT DEVELOPMENT HISTORY — DATES PRESERVED AT THE YEAR LEVEL WHERE EXACT DATES WERE NOT PROVIDED.</p>
+  <div class="patchEntry"><div class="patchVersion">v1.2 ALPHA — BROWSER & SYSTEM OVERHAUL</div><div class="patchDate">30 NOVEMBER 2026</div><ul><li>Rebuilt the browser interface for smaller screens and touch input.</li><li>Added virtual tabs, local bookmarks, and local browsing history.</li><li>Added a browser home action, clearer navigation controls, and an explicit device-browser fallback.</li><li>External opening is user-triggered from the page display error panel; normal navigation stays inside Ivan-Net.</li><li>Reduced the main menu to exactly four modules: Terminal, Browser, Arcade, and Patch Notes.</li><li>Removed the Network and About modules and their terminal commands.</li><li>Expanded terminal help, status, version, and diagnostics for v1.2.</li><li>Added touch controls for Snake and Pong and press-and-hold flagging for Minesweeper.</li><li>Restored the historical development timeline in Patch Notes.</li></ul></div>
+  <div class="patchEntry"><div class="patchVersion">v1.1 ALPHA — ARCADE OVERHAUL</div><div class="patchDate">29 NOVEMBER 2026</div><ul><li>Added the Arcade module.</li><li>Added Snake, Minesweeper, and the overhauled Pong game.</li></ul></div>
+  <div class="patchEntry"><div class="patchVersion">v1.0 ALPHA — FIRST RELEASE</div><div class="patchDate">12 NOVEMBER 2026</div><ul><li>Returned IVAN-NET as a public GitHub Pages project.</li><li>Established the 1.0 release build.</li></ul></div>
+  <div class="patchEntry"><div class="patchVersion">PROJECT PAUSE</div><div class="patchDate">AFTER THE 2023 DEVELOPMENT PERIOD — BEFORE NOVEMBER 2026</div><ul><li>Project development was paused / abandoned until its return in November 2026.</li></ul></div>
+  <div class="patchEntry"><div class="patchVersion">v0.8 — PRE-ALPHA BUG FIX RELEASE</div><div class="patchDate">2023</div><ul><li>Pre-alpha bug-fix release before the actual release.</li></ul></div>
+  <div class="patchEntry"><div class="patchVersion">v0.7 — HOMEPAGE UPDATE</div><div class="patchDate">2023</div><ul><li>Introduced a more balanced homepage.</li></ul></div>
+  <div class="patchEntry"><div class="patchVersion">v0.6 — RUSSIAN DIALECT AND TERMINAL OVERHAUL</div><div class="patchDate">2023</div><ul><li>Added Russian Dialect and overhauled the Terminal.</li></ul></div>
+  <div class="patchEntry"><div class="patchVersion">v0.5 — GREEN CRT CONVERSION</div><div class="patchDate">2023</div><ul><li>Converted the interface to the full Green CRT aesthetic.</li></ul></div>
+  <div class="patchEntry"><div class="patchVersion">v0.4 — NETWORK TABS</div><div class="patchDate">2023</div><ul><li>Added aesthetic Network tabs.</li></ul></div>
+  <div class="patchEntry"><div class="patchVersion">v0.3 — TERMINAL COMMANDS</div><div class="patchDate">2023</div><ul><li>Added new Terminal commands.</li></ul></div>
+  <div class="patchEntry"><div class="patchVersion">v0.2 — PONG</div><div class="patchDate">2023</div><ul><li>Added the primitive Pong game.</li></ul></div>
+  <div class="patchEntry"><div class="patchVersion">v0.1 — INITIAL TERMINAL</div><div class="patchDate">2023</div><ul><li>Created the basic Terminal.</li></ul></div>
+  <p class="systemText">END OF RECORDED DEVELOPMENT HISTORY.</p>
+ </div>
+</section>
+
+<div class="footer">ИВАН-СЕТЬ // IVAN-NET<br>VERSION 1.2 ALPHA // GITHUB PAGES BUILD</div>
+
+<script>
+// SYSTEM CLOCK AND SCREEN MANAGEMENT
+function updateClock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString()}
+updateClock();setInterval(updateClock,1000);
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.style.display='none');const target=document.getElementById(id);if(target)target.style.display='block';if(id!=='games'){pauseSnake();pausePong()}if(id==='browser'){renderBrowserLists();renderTabs()}}
+
+// TERMINAL
+let commandHistory=[],historyIndex=0;
+function runCommand(){
+ const input=document.getElementById('command'),output=document.getElementById('output'),command=input.value.trim().toUpperCase();
+ if(!command)return;commandHistory.push(command);historyIndex=commandHistory.length;let response='';
+ switch(command){
+ case'HELP':response=`AVAILABLE COMMANDS:
+HELP       - Show available commands
+STATUS     - Current system status
+VERSION    - Version information
+TIME       - Display local time
+CLEAR      - Clear terminal output
+HOME       - Return to main menu
+BROWSER    - Open browser module
+GAMES      - Open arcade module
+PATCHNOTES - View development history
+PATCHES    - Alias for PATCHNOTES
+DIAGNOSTICS- Run a local interface check`;break;
+ case'STATUS':response=`SYSTEM: ONLINE
+VERSION: 1.2 ALPHA
+TERMINAL: AVAILABLE
+BROWSER: AVAILABLE (EMBEDDED WEB VIEW)
+ARCADE: AVAILABLE (3 LOCAL GAMES)
+PATCH NOTES: AVAILABLE
+BOOKMARKS: LOCAL DEVICE STORAGE
+BROWSER HISTORY: LOCAL DEVICE STORAGE
+NETWORK SERVICES: NOT PROVIDED
+SECURITY: STATIC FRONT-END INTERFACE`;break;
+ case'VERSION':response='IVAN-NET SYSTEM VERSION 1.2 ALPHA';break;
+ case'TIME':response='LOCAL TIME: '+new Date().toLocaleTimeString();break;
+ case'DIAGNOSTICS':response=`IVAN-NET DIAGNOSTICS
+INTERFACE: OPERATIONAL
+TERMINAL: OPERATIONAL
+BROWSER UI: OPERATIONAL
+LOCAL STORAGE: ${storageAvailable()?'AVAILABLE':'UNAVAILABLE'}
+ARCADE MODULE: OPERATIONAL
+PATCH NOTES: OPERATIONAL
+EMBEDDED PAGE ACCESS: DEPENDS ON WEBSITE POLICY
+NOTE: THIS IS A LOCAL INTERFACE CHECK, NOT A SECURITY AUDIT.`;break;
+ case'CLEAR':output.textContent='TERMINAL CLEARED.';input.value='';return;
+ case'HOME':showScreen('home');input.value='';return;
+ case'BROWSER':showScreen('browser');input.value='';return;
+ case'GAMES':showScreen('games');input.value='';return;
+ case'PATCHNOTES':case'PATCHES':showScreen('patches');input.value='';return;
+ default:response='ОШИБКА / ERROR: UNKNOWN COMMAND';
+ }
+ output.textContent+='\n\nOPERATOR@IVAN-NET:~$ '+command+'\n'+response;input.value='';output.scrollTop=output.scrollHeight;
+}
+document.getElementById('command').addEventListener('keydown',function(e){if(e.key==='Enter')runCommand();if(e.key==='ArrowUp'){e.preventDefault();if(historyIndex>0)this.value=commandHistory[--historyIndex]}if(e.key==='ArrowDown'){e.preventDefault();if(historyIndex<commandHistory.length-1)this.value=commandHistory[++historyIndex];else{historyIndex=commandHistory.length;this.value=''}}});
+function storageAvailable(){try{const k='ivan_net_test';localStorage.setItem(k,'1');localStorage.removeItem(k);return true}catch(e){return false}}
+
+// BROWSER: VIRTUAL TABS, NAVIGATION, BOOKMARKS AND HISTORY
+const STORE_BOOKMARKS='ivanNetBookmarks_v12',STORE_HISTORY='ivanNetHistory_v12';
+let browserTabs=[{id:1,url:'',title:'NEW TAB',history:[],index:-1}],activeTabId=1,nextTabId=2;
+let lastLoadedUrl='';
+const frame=document.getElementById('webFrame');
+function activeTab(){return browserTabs.find(t=>t.id===activeTabId)||browserTabs[0]}
+function safeRead(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function safeWrite(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+function normalizeInput(raw){
+ let value=raw.trim();if(!value)return'';
+ if(/\s/.test(value)&&!/^https?:\/\//i.test(value))return searchUrl(value);
+ if(!/^https?:\/\//i.test(value))value='https://'+value;
+ const u=new URL(value);if(!['http:','https:'].includes(u.protocol))throw new Error('Only HTTP and HTTPS addresses are supported.');
+ return u.href;
+}
+function searchUrl(q){const provider=document.getElementById('provider').value;return provider==='startpage'?'https://www.startpage.com/do/dsearch?q='+encodeURIComponent(q)+'&cat=web&language=english':'https://www.bing.com/search?q='+encodeURIComponent(q)}
+function navigate(){try{const raw=document.getElementById('address').value;const url=normalizeInput(raw);if(!url)return;visitUrl(url,true)}catch(e){setBrowserStatus('ADDRESS ERROR: '+e.message)}}
+function visitUrl(url,push){
+ const tab=activeTab();if(push){tab.history=tab.history.slice(0,tab.index+1);tab.history.push(url);tab.index=tab.history.length-1}
+ tab.url=url;lastLoadedUrl=url;document.getElementById('address').value=url;frame.style.display='block';document.getElementById('browserError').style.display='none';frame.src=url;
+ setBrowserStatus('LOADING INSIDE IVAN-NET: '+url);saveHistory(url);renderTabs();
+}
+function setBrowserStatus(s){document.getElementById('browserStatus').textContent=s}
+function searchWeb(){const q=document.getElementById('address').value.trim();if(!q){setBrowserStatus('ENTER A SEARCH QUERY OR WEB ADDRESS.');return}try{visitUrl(normalizeInput(q),true)}catch(e){setBrowserStatus('SEARCH ERROR: '+e.message)}}
+function newTab(){const tab={id:nextTabId++,url:'',title:'NEW TAB',history:[],index:-1};browserTabs.push(tab);activeTabId=tab.id;frame.src='about:blank';frame.style.display='block';document.getElementById('browserError').style.display='none';document.getElementById('address').value='';setBrowserStatus('NEW TAB READY.');renderTabs()}
+function activateTab(id){activeTabId=id;const tab=activeTab();document.getElementById('address').value=tab.url||'';document.getElementById('browserError').style.display='none';frame.style.display='block';frame.src=tab.url||'about:blank';setBrowserStatus(tab.url?'TAB RESTORED: '+tab.url:'NEW TAB READY.');renderTabs()}
+function closeTab(){if(browserTabs.length===1){const t=activeTab();t.url='';t.history=[];t.index=-1;frame.src='about:blank';document.getElementById('address').value='';setBrowserStatus('LAST TAB RESET.');renderTabs();return}const i=browserTabs.findIndex(t=>t.id===activeTabId);browserTabs=browserTabs.filter(t=>t.id!==activeTabId);const next=browserTabs[Math.max(0,i-1)];activeTabId=next.id;activateTab(activeTabId)}
+function renderTabs(){const host=document.getElementById('browserTabs');if(!host)return;host.innerHTML='';browserTabs.forEach(t=>{const b=document.createElement('button');b.className='browserTab'+(t.id===activeTabId?' active':'');b.textContent=(t.id===activeTabId?'● ':'')+(t.url?new URL(t.url).hostname:'NEW TAB');b.title=t.url||'New tab';b.onclick=()=>activateTab(t.id);host.appendChild(b)})}
+function goBack(){const t=activeTab();if(t.index>0){t.index--;t.url=t.history[t.index];visitUrl(t.url,false)}else setBrowserStatus('NO IVAN-NET NAVIGATION HISTORY IN THIS TAB.')}
+function goForward(){const t=activeTab();if(t.index<t.history.length-1){t.index++;t.url=t.history[t.index];visitUrl(t.url,false)}else setBrowserStatus('NO FORWARD HISTORY IN THIS TAB.')}
+function reloadPage(){const t=activeTab();if(!t.url){setBrowserStatus('NO PAGE TO RELOAD.');return}frame.src=t.url;setBrowserStatus('RELOAD REQUESTED: '+t.url)}
+function showBrowserHome(){const t=activeTab();t.url='';t.history=[];t.index=-1;frame.src='about:blank';document.getElementById('address').value='';document.getElementById('browserError').style.display='none';setBrowserStatus('IVAN-NET BROWSER HOME — ENTER A URL OR SEARCH QUERY.');renderTabs()}
+function showError(){if(!activeTab().url){setBrowserStatus('NO PAGE IS CURRENTLY LOADING.');return}frame.style.display='none';document.getElementById('browserError').style.display='block';setBrowserStatus('DISPLAY ISSUE REPORTED BY OPERATOR.')}
+function hideError(){document.getElementById('browserError').style.display='none';frame.style.display='block';setBrowserStatus('RETURNED TO EMBEDDED PAGE.')}
+function retryPage(){const t=activeTab();if(t.url){document.getElementById('browserError').style.display='none';frame.style.display='block';frame.src=t.url;setBrowserStatus('RETRYING INSIDE IVAN-NET: '+t.url)}}
+function openInDeviceBrowser(){const url=activeTab().url;if(!url){setBrowserStatus('NO ADDRESS AVAILABLE.');return}const opened=window.open(url,'_blank','noopener,noreferrer');setBrowserStatus(opened?'EXTERNAL PAGE REQUEST SENT. YOUR DEVICE OR BROWSER CONTROLS WHERE IT OPENS.':'POP-UP WAS BLOCKED. USE YOUR BROWSER MENU TO OPEN THIS ADDRESS: '+url)}
+frame.addEventListener('load',()=>{if(activeTab().url)setBrowserStatus('EMBEDDED PAGE LOAD EVENT RECEIVED. IF THE PAGE IS BLANK OR BLOCKED, USE PAGE NOT DISPLAYING?')});
+function saveHistory(url){let h=safeRead(STORE_HISTORY);h=h.filter(x=>x.url!==url);h.unshift({url,time:new Date().toISOString()});safeWrite(STORE_HISTORY,h.slice(0,60));renderBrowserLists()}
+function bookmarkCurrent(){const url=activeTab().url;if(!url){setBrowserStatus('OPEN A PAGE BEFORE BOOKMARKING.');return}let b=safeRead(STORE_BOOKMARKS);if(b.some(x=>x.url===url)){setBrowserStatus('BOOKMARK ALREADY EXISTS.');return}b.unshift({url,title:new URL(url).hostname});safeWrite(STORE_BOOKMARKS,b.slice(0,80));renderBrowserLists();setBrowserStatus('BOOKMARK SAVED ON THIS DEVICE.')}
+function renderBrowserLists(){
+ const bookmarks=document.getElementById('bookmarkList'),history=document.getElementById('historyList');if(!bookmarks||!history)return;
+ bookmarks.innerHTML='';const b=safeRead(STORE_BOOKMARKS);if(!b.length)bookmarks.textContent='NO BOOKMARKS SAVED.';
+ b.forEach(item=>{const row=document.createElement('div'),open=document.createElement('button'),del=document.createElement('button');open.textContent=item.title||item.url;open.onclick=()=>visitUrl(item.url,true);del.textContent='×';del.title='Remove bookmark';del.onclick=()=>{safeWrite(STORE_BOOKMARKS,safeRead(STORE_BOOKMARKS).filter(x=>x.url!==item.url));renderBrowserLists()};row.append(open,del);bookmarks.appendChild(row)});
+ history.innerHTML='';const h=safeRead(STORE_HISTORY);if(!h.length)history.textContent='NO RECENT PAGES.';
+ h.slice(0,25).forEach(item=>{const btn=document.createElement('button');btn.textContent=item.url;btn.title=item.time||'';btn.onclick=()=>visitUrl(item.url,true);history.appendChild(btn)});
+}
+function clearBrowserHistory(){safeWrite(STORE_HISTORY,[]);renderBrowserLists();setBrowserStatus('LOCAL BROWSING HISTORY CLEARED.')}
+document.getElementById('address').addEventListener('keydown',e=>{if(e.key==='Enter')navigate()});
+renderTabs();renderBrowserLists();
+
+// ARCADE GAME SELECTOR
+function selectGame(game){document.querySelectorAll('.gamePanel').forEach(p=>p.classList.remove('active'));document.getElementById(game+'Panel').classList.add('active');if(game!=='snake')pauseSnake();if(game!=='pong')pausePong()}
+
+// SNAKE
+const snakeCanvas=document.getElementById('snakeCanvas'),snakeCtx=snakeCanvas.getContext('2d'),cell=18;
+let snake=[],food={x:15,y:10},direction={x:1,y:0},nextDirection={x:1,y:0},snakeTimer=null,score=0,best=0,snakeRunning=false;
+function drawSnake(){snakeCtx.fillStyle='#030704';snakeCtx.fillRect(0,0,360,360);snakeCtx.strokeStyle='#142b19';for(let i=0;i<=20;i++){snakeCtx.beginPath();snakeCtx.moveTo(i*cell,0);snakeCtx.lineTo(i*cell,360);snakeCtx.moveTo(0,i*cell);snakeCtx.lineTo(360,i*cell);snakeCtx.stroke()}snakeCtx.fillStyle='#b0ffc0';snakeCtx.fillRect(food.x*cell+4,food.y*cell+4,10,10);snake.forEach((p,i)=>{snakeCtx.fillStyle=i===0?'#b0ffc0':'#79df91';snakeCtx.fillRect(p.x*cell+1,p.y*cell+1,16,16)})}
+function startSnake(){clearInterval(snakeTimer);snake=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];direction={x:1,y:0};nextDirection={x:1,y:0};score=0;placeFood();snakeRunning=true;document.getElementById('snakeScore').textContent='0';document.getElementById('snakeStatus').textContent='RUNNING';drawSnake();snakeTimer=setInterval(snakeStep,125)}
+function placeFood(){do{food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)}}while(snake.some(p=>p.x===food.x&&p.y===food.y))}
+function snakeTurn(x,y){if(x!==-direction.x||y!==-direction.y)nextDirection={x,y}}
+function snakeStep(){direction=nextDirection;const head={x:snake[0].x+direction.x,y:snake[0].y+direction.y};if(head.x<0||head.x>=20||head.y<0||head.y>=20||snake.some(p=>p.x===head.x&&p.y===head.y)){pauseSnake();document.getElementById('snakeStatus').textContent='GAME OVER — SCORE '+score;return}snake.unshift(head);if(head.x===food.x&&head.y===food.y){score++;best=Math.max(best,score);document.getElementById('snakeScore').textContent=score;document.getElementById('snakeBest').textContent=best;placeFood()}else snake.pop();drawSnake()}
+function pauseSnake(){clearInterval(snakeTimer);snakeTimer=null;snakeRunning=false}
+drawSnake();
+document.addEventListener('keydown',e=>{const map={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};if(!map[e.key]||document.getElementById('games').style.display==='none'||!document.getElementById('snakePanel').classList.contains('active'))return;snakeTurn(...map[e.key]);if(e.key.startsWith('Arrow'))e.preventDefault()});
+
+// MINESWEEPER WITH TOUCH HOLD FLAGGING
+const mineSize=9,mineCount=10;let mineBoard=[],mineOver=false,mineFlags=0,mineRevealed=0,longPressTimer=null,longPressHandled=false;
+function newMinesweeper(){mineBoard=Array.from({length:81},()=>({mine:false,revealed:false,flagged:false,adjacent:0}));mineOver=false;mineFlags=0;mineRevealed=0;let placed=0;while(placed<mineCount){const i=Math.floor(Math.random()*81);if(!mineBoard[i].mine){mineBoard[i].mine=true;placed++}}mineBoard.forEach((c,i)=>{const x=i%9,y=Math.floor(i/9);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(nx>=0&&nx<9&&ny>=0&&ny<9&&mineBoard[ny*9+nx].mine)c.adjacent++}});document.getElementById('mineStatus').textContent='FIELD READY. TAP TO SCAN; HOLD OR RIGHT-CLICK TO FLAG.';renderMines()}
+function renderMines(){const grid=document.getElementById('mineGrid');grid.innerHTML='';mineBoard.forEach((c,i)=>{const b=document.createElement('button');b.className='mineCell'+(c.revealed?' revealed':'')+(c.flagged?' flagged':'');b.textContent=c.flagged?'⚑':c.revealed?(c.mine?'✹':(c.adjacent||'')):'';b.setAttribute('aria-label','Tile '+(i+1));b.disabled=c.revealed||mineOver;if(c.revealed&&c.adjacent)b.style.color='#b0ffc0';b.addEventListener('click',()=>{if(longPressHandled){longPressHandled=false;return}revealMine(i)});b.addEventListener('contextmenu',e=>{e.preventDefault();flagMine(i)});b.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){longPressHandled=false;longPressTimer=setTimeout(()=>{flagMine(i);longPressHandled=true},520)}});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(longPressTimer)));grid.appendChild(b)});document.getElementById('minesLeft').textContent=mineCount-mineFlags}
+function flagMine(i){if(mineOver||mineBoard[i].revealed)return;if(!mineBoard[i].flagged&&mineFlags>=mineCount)return;mineBoard[i].flagged=!mineBoard[i].flagged;mineFlags+=mineBoard[i].flagged?1:-1;renderMines()}
+function revealMine(i){if(mineOver||mineBoard[i].revealed||mineBoard[i].flagged)return;const c=mineBoard[i];c.revealed=true;if(c.mine){mineOver=true;mineBoard.forEach(x=>{if(x.mine)x.revealed=true});document.getElementById('mineStatus').textContent='FIELD FAILURE — START A NEW FIELD.';renderMines();return}mineRevealed++;if(c.adjacent===0){const x=i%9,y=Math.floor(i/9);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=x+dx,ny=y+dy;if(nx>=0&&nx<9&&ny>=0&&ny<9){const n=ny*9+nx;if(!mineBoard[n].mine&&!mineBoard[n].revealed)revealMine(n)}}}if(mineRevealed===71){mineOver=true;document.getElementById('mineStatus').textContent='FIELD CLEARED — ALL SAFE TILES IDENTIFIED.'}renderMines()}
+newMinesweeper();
+
+// PONG WITH KEYBOARD AND TOUCH PAD
+const pongCanvas=document.getElementById('pongCanvas'),pongCtx=pongCanvas.getContext('2d');let playerY=105,cpuY=105,ball={x:210,y:130,vx:3,vy:2},playerScore=0,cpuScore=0,pongTimer=null,pongRunning=false,pongKeys={},pongTouch=0;
+function drawPong(){pongCtx.fillStyle='#030704';pongCtx.fillRect(0,0,420,260);pongCtx.strokeStyle='#34553b';pongCtx.setLineDash([6,7]);pongCtx.beginPath();pongCtx.moveTo(210,0);pongCtx.lineTo(210,260);pongCtx.stroke();pongCtx.setLineDash([]);pongCtx.fillStyle='#79df91';pongCtx.fillRect(14,playerY,8,50);pongCtx.fillRect(398,cpuY,8,50);pongCtx.fillStyle='#b0ffc0';pongCtx.fillRect(ball.x-5,ball.y-5,10,10)}
+function updatePongScore(){document.getElementById('pongPlayerScore').textContent=playerScore;document.getElementById('pongCpuScore').textContent=cpuScore}
+function startPong(){clearInterval(pongTimer);playerY=105;cpuY=105;ball={x:210,y:130,vx:Math.random()>.5?3:-3,vy:2};playerScore=0;cpuScore=0;pongRunning=true;updatePongScore();document.getElementById('pongStatus').textContent='MATCH ACTIVE';drawPong();pongTimer=setInterval(pongStep,20)}
+function setPongTouch(v){pongTouch=v}
+function pongStep(){if(pongKeys.ArrowUp||pongKeys.w||pongTouch<0)playerY-=5;if(pongKeys.ArrowDown||pongKeys.s||pongTouch>0)playerY+=5;playerY=Math.max(0,Math.min(210,playerY));cpuY+= (ball.y-(cpuY+25))*.075;cpuY=Math.max(0,Math.min(210,cpuY));ball.x+=ball.vx;ball.y+=ball.vy;if(ball.y<=5||ball.y>=255)ball.vy*=-1;if(ball.x<=22&&ball.y>=playerY&&ball.y<=playerY+50){ball.vx=Math.abs(ball.vx)*1.04;ball.vy+=(ball.y-(playerY+25))*.06}if(ball.x>=398&&ball.y>=cpuY&&ball.y<=cpuY+50){ball.vx=-Math.abs(ball.vx)*1.04;ball.vy+=(ball.y-(cpuY+25))*.06}if(ball.x<0){cpuScore++;resetBall(1)}if(ball.x>420){playerScore++;resetBall(-1)}updatePongScore();if(playerScore>=5||cpuScore>=5){pausePong();document.getElementById('pongStatus').textContent=playerScore>=5?'VICTORY — PLAYER WINS.':'SYSTEM WINS — TRY AGAIN.'}drawPong()}
+function resetBall(dir){ball={x:210,y:130,vx:3*dir,vy:Math.random()*3-1.5}}
+function pausePong(){clearInterval(pongTimer);pongTimer=null;pongRunning=false}
+document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','w','s'].includes(e.key)){pongKeys[e.key]=true;if(document.getElementById('games').style.display!=='none'&&document.getElementById('pongPanel').classList.contains('active')&&e.key.startsWith('Arrow'))e.preventDefault()}});
+document.addEventListener('keyup',e=>{pongKeys[e.key]=false});drawPong();
+</script>
+</body>
+</html>
