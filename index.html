@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080e09">
-<meta name="description" content="IVAN-NET — Soviet-styled green CRT terminal environment. Version 1.23 Alpha.">
-<title>ИВАН-СЕТЬ | IVAN-NET — v1.23 ALPHA</title>
+<meta name="description" content="IVAN-NET — Soviet-styled green CRT terminal environment. Version 1.22.1 Alpha.">
+<title>ИВАН-СЕТЬ | IVAN-NET — v1.22.1 ALPHA</title>
 <style>
 :root{--bg:#080e09;--surface:#101b12;--panel:#142318;--green:#79df91;--bright:#b0ffc0;--dim:#62866b;--border:#34553b;--shadow:rgba(83,255,119,.08)}
 *{box-sizing:border-box}
@@ -70,7 +70,7 @@ input::placeholder{color:#526d57}input:focus{outline:1px solid var(--green);box-
 
 <!-- HOME: FOUR MODULES ONLY -->
 <section id="home" class="screen">
- <div class="center"><h1>ИВАН-СЕТЬ</h1><p class="dividerText">ЧАСТНАЯ ИНФОРМАЦИОННАЯ СЕТЬ</p><p class="systemText">PRIVATE INFORMATION NETWORK</p><p class="highlight">SYSTEM VERSION 1.23 ALPHA</p></div>
+ <div class="center"><h1>ИВАН-СЕТЬ</h1><p class="dividerText">ЧАСТНАЯ ИНФОРМАЦИОННАЯ СЕТЬ</p><p class="systemText">PRIVATE INFORMATION NETWORK</p><p class="highlight">SYSTEM VERSION 1.22.1 ALPHA</p></div>
  <hr><div class="panel"><div class="panelTitle">ГЛАВНОЕ МЕНЮ / MAIN MENU</div><p>WELCOME, OPERATOR.</p><p class="systemText">SELECT A SYSTEM MODULE TO CONTINUE.</p>
   <div class="menuGrid">
    <div class="menuCard"><div class="menuNumber">01 // MODULE</div><div class="menuName">ТЕРМИНАЛ</div><button onclick="showScreen('terminal')">OPEN TERMINAL</button></div>
@@ -84,7 +84,7 @@ input::placeholder{color:#526d57}input:focus{outline:1px solid var(--green);box-
 <section id="terminal" class="screen">
  <h1>СИСТЕМНЫЙ ТЕРМИНАЛ</h1><button class="backButton" onclick="showScreen('home')">← MAIN MENU</button>
  <div class="panel"><div class="panelTitle">КОМАНДНАЯ СТРОКА / COMMAND LINE</div>
-  <div id="output">IVAN-NET TERMINAL v1.23 ALPHA
+  <div id="output">IVAN-NET TERMINAL v1.22.1 ALPHA
 СИСТЕМА ЗАПУЩЕНА
 SYSTEM INITIALIZED.
 
@@ -137,14 +137,13 @@ Awaiting command...</div><hr><label class="terminalPrompt" for="command">OPERATO
   <div id="spacePanel" class="gamePanel"><h3>SPACE INVADERS.EXE</h3><p class="gameInfo">MOVE WITH LEFT / RIGHT OR A / D. FIRE WITH SPACE OR THE FIRE BUTTON. ALIENS MOVE TOGETHER IN CLASSIC FORMATION STEPS.</p><p class="highlight center">SCORE: <span id="spaceScore">0</span> | WAVE: <span id="spaceWave">1</span> | LIVES: <span id="spaceLives">3</span></p><canvas id="spaceCanvas" class="gameCanvas" width="420" height="420" aria-label="Space Invaders game"></canvas><div class="center"><button onclick="spaceMove(-1)" onpointerdown="spaceHold(-1)" onpointerup="spaceHold(0)" onpointerleave="spaceHold(0)">◀ LEFT</button><button onclick="spaceFire()">FIRE</button><button onclick="spaceMove(1)" onpointerdown="spaceHold(1)" onpointerup="spaceHold(0)" onpointerleave="spaceHold(0)">RIGHT ▶</button></div><div class="center"><button onclick="startSpace()">START / RESTART</button><button onclick="pauseSpace()">PAUSE</button></div><p class="gameInfo center" id="spaceStatus">SYSTEM STANDBY — PRESS START</p></div>
   <div id="froggerPanel" class="gamePanel"><h3>FROGGER.EXE</h3><p class="gameInfo">USE W A S D, ARROW KEYS OR THE TOUCH PAD. CROSS THE ROAD AND RIVER TO REACH A SAFE ZONE.</p><p class="highlight center">SCORE: <span id="frogScore">0</span> | LIVES: <span id="frogLives">3</span> | SAFE ZONES: <span id="frogHomes">0</span>/5</p><canvas id="frogCanvas" class="gameCanvas" width="420" height="462" aria-label="Frogger game"></canvas><div class="gamePad"><button class="empty" tabindex="-1"> </button><button onclick="frogMove(0,-1)">▲</button><button class="empty" tabindex="-1"> </button><button onclick="frogMove(-1,0)">◀</button><button onclick="frogMove(0,1)">▼</button><button onclick="frogMove(1,0)">▶</button></div><div class="center"><button onclick="startFrogger()">START / RESTART</button><button onclick="pauseFrogger()">PAUSE</button></div><p class="gameInfo center" id="frogStatus">SYSTEM STANDBY — PRESS START</p></div>
   <div id="missilePanel" class="gamePanel"><h3>MISSILE COMMAND.EXE</h3><p class="gameInfo">TAP OR CLICK TO LAUNCH UNLIMITED INTERCEPTORS; EACH LAUNCH HAS A SHORT COOLDOWN. DEFEND THE CITIES.</p><p class="highlight center">SCORE: <span id="missileScore">0</span> | CITIES: <span id="missileCities">6</span> | INTERCEPTORS: <span id="missileAmmo">UNLIMITED</span> | COOLDOWN: 360 MS</p><canvas id="missileCanvas" class="gameCanvas" width="420" height="360" aria-label="Missile Command game"></canvas><div class="center"><button onclick="startMissile()">START / RESTART</button><button onclick="pauseMissile()">PAUSE</button></div><p class="gameInfo center" id="missileStatus">SYSTEM STANDBY — PRESS START</p></div>
-   <div id="redattackPanel" class="gamePanel"><h3 style="color:#f0c878">RED ATTACK // ОПЕРАЦИЯ</h3><p class="gameInfo">RETRO PIXEL-ART FPS. IDENTIFY FOUR DISTINCT HOSTILE SPRITES, COLLECT FIELD SUPPLIES, AND CLEAR TWO OPERATIONS FOR RED COMMAND.</p><div class="redWrap"><div class="redHud"><span>★ КРАСНАЯ АРМИЯ</span><span id="redLevelName">OPERATION IRON GATE</span><span>HP <b id="redHealth">100</b></span><span>SCORE <b id="redScore">0000</b></span><span id="redWeaponName">ENERGY MAKAROV</span></div><canvas id="redCanvas" class="redCanvas" width="320" height="200" aria-label="Red Attack retro first-person game"></canvas><p id="redStatus" class="gameInfo center" style="color:#f0c878">SELECT START OPERATION.</p><div class="redControls"><button onclick="startRedAttack()">START / RESTART CAMPAIGN</button><button onclick="pauseRedAttack()">PAUSE</button><button onclick="redInteract()">INTERACT [E]</button><button onclick="redFire()">FIRE [SPACE]</button></div><div class="redControls"><button onclick="redSelectWeapon(0)">1 MAKAROV</button><button onclick="redSelectWeapon(1)">2 AK</button><button onclick="redSelectWeapon(2)">3 SHOTGUN</button></div><div class="redPad"><button class="empty" tabindex="-1"> </button><button onpointerdown="redSetMove('forward',true)" onpointerup="redSetMove('forward',false)" onpointerleave="redSetMove('forward',false)">▲</button><button class="empty" tabindex="-1"> </button><button onpointerdown="redSetMove('left',true)" onpointerup="redSetMove('left',false)" onpointerleave="redSetMove('left',false)">◀</button><button onpointerdown="redSetMove('back',true)" onpointerup="redSetMove('back',false)" onpointerleave="redSetMove('back',false)">▼</button><button onpointerdown="redSetMove('right',true)" onpointerup="redSetMove('right',false)" onpointerleave="redSetMove('right',false)">▶</button></div><p class="smallNote" style="color:#f0c878">★ RED COMMAND // ПРИКАЗ ★ · WASD MOVE · LEFT/RIGHT ARROWS TURN · SPACE OR FIRE BUTTON SHOOTS · E INTERACT · 1–3 CHANGE ENERGY WEAPON · CLICK/DRAG CAN TURN</p></div></div>
- </div><p class="footer">АРКАДА // LOCAL GAMES — NO ACCOUNT REQUIRED</p>
-</section>
+  </div><p class="footer">АРКАДА // LOCAL GAMES — NO ACCOUNT REQUIRED</p></section>
 
 <section id="patches" class="screen">
  <h1>ЖУРНАЛ ОБНОВЛЕНИЙ</h1><button class="backButton" onclick="showScreen('home')">← MAIN MENU</button>
  <div class="panel"><div class="panelTitle">IVAN-NET CHANGELOG / PATCH NOTES</div><p class="systemText">PROJECT DEVELOPMENT HISTORY — DATES PRESERVED AT THE YEAR LEVEL WHERE EXACT DATES WERE NOT PROVIDED.</p>
-   <div class="patchEntry"><div class="patchVersion">v1.23 ALPHA</div><div class="patchDate">1 DECEMBER 2026</div><p class="patchSummary">Reworked RED ATTACK with distinct pixel-art sprites, improved aiming and a Soviet command frame, and corrected Frogger river-log movement and support detection.</p><p class="patchDisclosure">RED ATTACK development disclosure: its initial implementation was partially AI-assisted; I plan to review and modify code I am comfortable changing as I rebuild the programming skills I used in earlier Ivan-Net versions.</p></div>
+   <div class="patchEntry"><div class=patchVersion">1.22.1 ALPHA</div><dic class="patchDate">1 DECEMBER 2026</div><p class="patchSummary">Removed RED ATTACK due to bugs and programming issues.</p></div>
+   <div class="patchEntry"><div class="patchVersion">v1.22 ALPHA</div><div class="patchDate">1 DECEMBER 2026</div><p class="patchSummary">Added RED ATTACK and corrected Frogger river-log movement bug.</p><p class="patchDisclosure">RED ATTACK development disclosure: its initial implementation was partially AI-assisted; I plan to review and modify code I am comfortable changing as I rebuild the programming skills I used in earlier Ivan-Net versions.</p></div>
    <div class="patchEntry"><div class="patchVersion">v1.21 ALPHA</div><div class="patchDate">30 NOVEMBER 2026</div><p class="patchSummary">Added Space Invaders, Frogger, and Missile Command, expanding the Arcade to six local games with keyboard and touch controls.</p></div>
    <div class="patchEntry"><div class="patchVersion">v1.2 ALPHA — BROWSER &amp; SYSTEM OVERHAUL</div><div class="patchDate">30 NOVEMBER 2026</div><p class="patchSummary">Overhauled the browser for mobile use with virtual tabs, bookmarks, history, clearer navigation, and a user-triggered external fallback while restoring the four-module menu and historical patch notes.</p></div>
    <div class="patchEntry"><div class="patchVersion">v1.1 ALPHA — ARCADE OVERHAUL</div><div class="patchDate">29 NOVEMBER 2026</div><p class="patchSummary">Introduced the Arcade module with Snake, Minesweeper, and an overhauled Pong game.</p></div>
@@ -162,13 +161,13 @@ Awaiting command...</div><hr><label class="terminalPrompt" for="command">OPERATO
  </div>
 </section>
 
-<div class="footer">ИВАН-СЕТЬ // IVAN-NET<br>VERSION 1.23 ALPHA // GITHUB PAGES BUILD</div>
+<div class="footer">ИВАН-СЕТЬ // IVAN-NET<br>VERSION 1.22.1 ALPHA // GITHUB PAGES BUILD</div>
 
 <script>
 // SYSTEM CLOCK AND SCREEN MANAGEMENT
 function updateClock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString()}
 updateClock();setInterval(updateClock,1000);
-function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.style.display='none');const target=document.getElementById(id);if(target)target.style.display='block';if(id!=='games'){pauseSnake();pausePong();pauseSpace();pauseFrogger();pauseMissile();pauseRedAttack()}if(id==='browser'){renderBrowserLists();renderTabs()}}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.style.display='none');const target=document.getElementById(id);if(target)target.style.display='block';if(id!=='games'){pauseSnake();pausePong();pauseSpace();pauseFrogger();pauseMissile()}if(id==='browser'){renderBrowserLists();renderTabs()}}
 
 // TERMINAL
 let commandHistory=[],historyIndex=0;
@@ -189,7 +188,7 @@ PATCHNOTES - View development history
 PATCHES    - Alias for PATCHNOTES
 DIAGNOSTICS- Run a local interface check`;break;
  case'STATUS':response=`SYSTEM: ONLINE
-VERSION: 1.23 ALPHA
+VERSION: 1.22.1 ALPHA
 TERMINAL: AVAILABLE
 BROWSER: AVAILABLE (EMBEDDED WEB VIEW)
 ARCADE: AVAILABLE (7 LOCAL GAMES)
@@ -205,7 +204,7 @@ INTERFACE: OPERATIONAL
 TERMINAL: OPERATIONAL
 BROWSER UI: OPERATIONAL
 LOCAL STORAGE: ${storageAvailable()?'AVAILABLE':'UNAVAILABLE'}
-ARCADE MODULE: OPERATIONAL (7 GAMES)
+ARCADE MODULE: OPERATIONAL (6 GAMES)
 PATCH NOTES: OPERATIONAL
 EMBEDDED PAGE ACCESS: DEPENDS ON WEBSITE POLICY
 NOTE: THIS IS A LOCAL INTERFACE CHECK, NOT A SECURITY AUDIT.`;break;
@@ -344,52 +343,6 @@ function launchInterceptor(e){if(!missileRunning||Date.now()-missileLastFire<mis
 missileCanvas.addEventListener('pointerdown',launchInterceptor);
 function missileStep(){missileSpawn++;if(missileSpawn%42===0){for(let i=0;i<1+Math.floor(missileWave/3);i++)missileThreats.push({x:25+Math.random()*370,y:0,vx:(Math.random()-.5)*1.3,vy:1.1+missileWave*.12})}missileThreats.forEach(t=>{t.x+=t.vx;t.y+=t.vy});missileInterceptors.forEach(s=>{let dx=s.tx-s.x,dy=s.ty-s.y,d=Math.hypot(dx,dy);if(d<s.speed){missileBursts.push({x:s.tx,y:s.ty,r:2,life:36});s.done=true}else{s.x+=dx/d*s.speed;s.y+=dy/d*s.speed}});missileBursts.forEach(b=>{b.r+=1.2;b.life--;missileThreats=missileThreats.filter(t=>{if(Math.hypot(t.x-b.x,t.y-b.y)<b.r){missileScore+=10;return false}return true})});missileBursts=missileBursts.filter(b=>b.life>0);missileInterceptors=missileInterceptors.filter(s=>!s.done);missileThreats=missileThreats.filter(t=>{if(t.y>320){missileCities--;return false}return true});if(missileCities<=0){pauseMissile();document.getElementById('missileStatus').textContent='ALL CITIES LOST — DEFENSE FAILED.'}if(missileScore>=100*missileWave){missileWave++;document.getElementById('missileStatus').textContent='WAVE '+missileWave+' — THREAT INTENSITY INCREASED.'}updateMissileHud();drawMissile()}
 missileCanvas.addEventListener('contextmenu',e=>e.preventDefault());drawMissile();
-
-
-// RED ATTACK — ORIGINAL LOW-RESOLUTION RAYCASTING FPS
-const redCanvas=document.getElementById('redCanvas'),redCtx=redCanvas.getContext('2d');
-const redMaps=[
- {name:'OPERATION IRON GATE',grid:['111111111111','100000000001','101110011101','100010000001','110010111001','100000100001','101100100101','100000000001','111111111111'],spawn:{x:1.5,y:1.5,a:0},exit:{x:10.3,y:7.4},enemies:[['guard',5.5,2.5,2],['soldier',8.5,5.5,3],['charger',4.5,7.3,1]],pickups:[['health',3.5,4.5],['cells',8.5,7.4]],doors:[{x:6,y:4,open:false}]},
- {name:'OPERATION RED STORM',grid:['11111111111111','10000000000001','10111001110101','10001000000101','11001011100101','10000010000001','10110010010101','10000000000001','10111001110101','10000000000001','11111111111111'],spawn:{x:1.5,y:1.5,a:0},exit:{x:12.3,y:9.3},enemies:[['guard',5.5,2.5,2],['soldier',9.5,3.5,3],['sentry',11.5,5.5,4],['charger',4.5,8.5,1],['charger',8.5,9.2,1],['soldier',12,7.5,3]],pickups:[['health',3.5,4.5],['cells',7.5,6.5],['health',10.5,9.2]],doors:[{x:6,y:4,open:false},{x:10,y:7,open:false}]}
-];
-const redWeapons=[{name:'ENERGY MAKAROV',damage:1,rate:330,range:7,spread:.09},{name:'ENERGY AK',damage:1,rate:120,range:8,spread:.12},{name:'ENERGY SHOTGUN',damage:2,rate:620,range:4,spread:.28}];
-let redLevel=0,redPlayer=null,redEnemies=[],redPickups=[],redDoors=[],redScore=0,redHealth=100,redWeapon=0,redTimer=null,redRunning=false,redLastFire=0,redMove={forward:false,back:false,left:false,right:false},redTurn=0,redMouseX=null;
-function redTile(x,y){const m=redMaps[redLevel].grid,ix=Math.floor(x),iy=Math.floor(y);const door=redDoors.find(d=>d.x===ix&&d.y===iy);if(door)return !door.open;if(iy<0||iy>=m.length||ix<0||ix>=m[0].length||m[iy][ix]==='1')return true;return false}
-function redSetMove(k,v){redMove[k]=v}
-function redSelectWeapon(i){redWeapon=Math.max(0,Math.min(2,i));document.getElementById('redWeaponName').textContent=redWeapons[redWeapon].name}
-function redHud(){document.getElementById('redHealth').textContent=redHealth;document.getElementById('redScore').textContent=String(redScore).padStart(4,'0');document.getElementById('redWeaponName').textContent=redWeapons[redWeapon].name}
-function redLoadLevel(n){redLevel=n;const m=redMaps[n];redPlayer={...m.spawn};redEnemies=m.enemies.map(e=>({type:e[0],x:e[1],y:e[2],hp:e[3],alive:true,lastAttack:0}));redPickups=m.pickups.map(p=>({type:p[0],x:p[1],y:p[2],taken:false}));redDoors=m.doors.map(d=>({...d}));redHealth=100;redMove={forward:false,back:false,left:false,right:false};document.getElementById('redLevelName').textContent=m.name;document.getElementById('redStatus').textContent='CLEAR HOSTILES AND REACH THE EXTRACTION MARKER.';redHud();redDraw()}
-function startRedAttack(){clearInterval(redTimer);redScore=0;redWeapon=0;redLoadLevel(0);redRunning=true;redTimer=setInterval(redStep,40);document.getElementById('redStatus').textContent='OPERATION IRON GATE — MOVE OUT.'}
-function pauseRedAttack(){clearInterval(redTimer);redTimer=null;redRunning=false;redMove={forward:false,back:false,left:false,right:false};redTurn=0}
-function redInteract(){if(!redPlayer||!redRunning)return;const tx=redPlayer.x+Math.cos(redPlayer.a)*1.05,ty=redPlayer.y+Math.sin(redPlayer.a)*1.05,door=redDoors.find(d=>!d.open&&Math.hypot(d.x+.5-tx,d.y+.5-ty)<1.1);if(door){door.open=true;document.getElementById('redStatus').textContent='SECURITY DOOR UNLOCKED.';return}const ex=redMaps[redLevel].exit;if(Math.hypot(ex.x-redPlayer.x,ex.y-redPlayer.y)<1.35){if(redEnemies.some(e=>e.alive)){document.getElementById('redStatus').textContent='EXTRACTION LOCKED — HOSTILES REMAIN.';return}if(redLevel===0){document.getElementById('redStatus').textContent='IRON GATE SECURED — RED STORM UNLOCKED.';redLoadLevel(1);redRunning=true;return}pauseRedAttack();document.getElementById('redStatus').textContent='CAMPAIGN COMPLETE — RED COMMAND PREVAILS.';return}document.getElementById('redStatus').textContent='NOTHING TO INTERACT WITH HERE.'}
-function redFire(){if(!redRunning||!redPlayer||Date.now()-redLastFire<redWeapons[redWeapon].rate)return;redLastFire=Date.now();const w=redWeapons[redWeapon],p=redPlayer,fx=Math.cos(p.a),fy=Math.sin(p.a);let hit=null,best=Infinity;redEnemies.forEach(e=>{if(!e.alive)return;const dx=e.x-p.x,dy=e.y-p.y,along=dx*fx+dy*fy,side=Math.abs(dx*fy-dy*fx);if(along<=0||along>w.range||along>=best)return;const targetRadius=e.type==='charger'?.42:e.type==='sentry'?.34:.31;const aimTolerance=targetRadius+along*Math.tan(w.spread);if(side>aimTolerance)return;let blocked=false;const steps=Math.ceil(along/0.035);for(let i=1;i<steps;i++){const t=i/steps;if(redTile(p.x+fx*along*t,p.y+fy*along*t)){blocked=true;break}}if(!blocked){hit=e;best=along}});if(hit){hit.hp-=w.damage;if(hit.hp<=0){hit.alive=false;redScore+=hit.type==='sentry'?40:20;document.getElementById('redStatus').textContent='HOSTILE DISABLED.'}else document.getElementById('redStatus').textContent='ENERGY HIT CONFIRMED.'}else document.getElementById('redStatus').textContent='ENERGY DISCHARGED.';redHud();redDraw()}
-function redStep(){if(!redRunning||!redPlayer)return;const p=redPlayer,forward=(redMove.forward?1:0)-(redMove.back?1:0),side=(redMove.right?1:0)-(redMove.left?1:0);p.a+=redTurn*.055;const dx=(Math.cos(p.a)*forward-Math.sin(p.a)*side)*.075,dy=(Math.sin(p.a)*forward+Math.cos(p.a)*side)*.075;if(!redTile(p.x+dx,p.y))p.x+=dx;if(!redTile(p.x,p.y+dy))p.y+=dy;
- redEnemies.forEach(e=>{if(!e.alive)return;const d=Math.hypot(p.x-e.x,p.y-e.y);if((e.type==='sentry'||e.type==='soldier')&&d<4.8&&Date.now()-e.lastAttack>1450){e.lastAttack=Date.now();redHealth=Math.max(0,redHealth-4);redHud();if(!redHealth){pauseRedAttack();document.getElementById('redStatus').textContent='MISSION FAILED — RESTART TO TRY AGAIN.'}}if(e.type==='sentry')return;if(d>0.85&&d<7){const speed=e.type==='charger'?.026:.012,vx=(p.x-e.x)/d*speed,vy=(p.y-e.y)/d*speed;if(!redTile(e.x+vx,e.y))e.x+=vx;if(!redTile(e.x,e.y+vy))e.y+=vy}else if(d<=.85&&Date.now()-e.lastAttack>1000){e.lastAttack=Date.now();redHealth=Math.max(0,redHealth-(e.type==='charger'?8:5));redHud();if(!redHealth){pauseRedAttack();document.getElementById('redStatus').textContent='MISSION FAILED — RESTART TO TRY AGAIN.'}}});
- redPickups.forEach(q=>{if(!q.taken&&Math.hypot(p.x-q.x,p.y-q.y)<.5){q.taken=true;if(q.type==='health')redHealth=Math.min(100,redHealth+30);else redScore+=50;redHud();document.getElementById('redStatus').textContent=q.type==='health'?'FIELD MEDICAL KIT COLLECTED.':'ENERGY CELLS RECOVERED.'}});redDraw()}
-function redPixel(x,y,w,h,color){redCtx.fillStyle=color;redCtx.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))}
-function redDrawCharacter(cx,cy,size,type){const u=size/24,x=cx-12*u,y=cy-15*u,px=(a,b,w,h,c)=>redPixel(x+a*u,y+b*u,w*u,h*u,c);const dark='#211511',skin='#d5a477',red='#a92620',gold='#e5bd63';
- if(type==='charger'){px(4,7,16,15,'#a64d24');px(2,10,20,9,'#d47b35');px(5,2,14,8,'#69351f');px(7,4,3,3,skin);px(14,4,3,3,skin);px(7,11,3,3,dark);px(14,11,3,3,dark);px(1,17,5,5,'#69351f');px(18,17,5,5,'#69351f');px(7,22,4,4,dark);px(14,22,4,4,dark);px(10,13,4,3,gold)}
- else if(type==='sentry'){px(5,4,14,8,'#b8a0d2');px(7,6,10,4,'#49345f');px(10,7,4,2,'#f2d8a0');px(9,12,6,8,'#6e557f');px(3,20,18,3,'#c4a5d9');px(5,22,3,5,dark);px(16,22,3,5,dark);px(11,10,2,8,'#d6c4e8')}
- else {px(6,7,12,15,type==='guard'?'#657b48':'#526b56');px(4,11,4,10,'#35472e');px(16,11,4,10,'#35472e');px(7,2,10,7,type==='guard'?'#667b43':'#a12d25');px(6,1,12,3,type==='guard'?'#9b3428':'#6b713e');px(8,4,2,2,skin);px(14,4,2,2,skin);px(9,7,6,2,dark);px(9,12,6,3,red);px(8,21,3,5,dark);px(14,21,3,5,dark);px(18,13,5,2,'#b89a64');px(21,11,2,2,gold);if(type==='guard'){px(9,0,6,2,gold)}else{px(5,13,3,5,gold)}}
-}
-function redDraw(){if(!redCtx)return;const W=redCanvas.width,H=redCanvas.height,viewH=H-24;redCtx.fillStyle='#754638';redCtx.fillRect(0,0,W,viewH/2);redCtx.fillStyle='#30241f';redCtx.fillRect(0,viewH/2,W,viewH/2);redCtx.fillStyle='#9a6542';redCtx.fillRect(0,viewH/2-2,W,3);redCtx.fillStyle='#4b3228';redCtx.fillRect(0,viewH/2+2,W,2);const depth=[];for(let x=0;x<W;x++){const angle=(x/W-.5)*1.05+(redPlayer?redPlayer.a:0),vx=Math.cos(angle),vy=Math.sin(angle);let d=0;while(d<16&&!redTile((redPlayer?.x||1.5)+vx*d,(redPlayer?.y||1.5)+vy*d))d+=.035;const corrected=Math.max(.05,d*Math.cos((x/W-.5)*1.05)),wall=Math.min(viewH,viewH*.78/corrected),shade=Math.max(24,185-corrected*15),stripe=(Math.floor(x/8)%2)*9;redCtx.fillStyle=`rgb(${Math.max(0,shade-stripe)},${Math.floor(Math.max(0,shade-stripe)*.72)},${Math.floor(Math.max(0,shade-stripe)*.5)})`;redCtx.fillRect(x,(viewH-wall)/2,1,wall);depth[x]=corrected}
- if(redPlayer){const sprites=[];redEnemies.forEach(e=>{if(e.alive)sprites.push({...e,kind:'enemy'})});redPickups.forEach(q=>{if(!q.taken)sprites.push({...q,kind:'pickup'})});sprites.push({...redMaps[redLevel].exit,kind:'exit'});sprites.sort((a,b)=>Math.hypot(b.x-redPlayer.x,b.y-redPlayer.y)-Math.hypot(a.x-redPlayer.x,a.y-redPlayer.y));sprites.forEach(s=>{const dx=s.x-redPlayer.x,dy=s.y-redPlayer.y,d=Math.hypot(dx,dy);let a=Math.atan2(dy,dx)-redPlayer.a;while(a>Math.PI)a-=Math.PI*2;while(a< -Math.PI)a+=Math.PI*2;if(Math.abs(a)>.76||d<.2)return;const sx=W/2+Math.tan(a)*W/1.05,size=Math.min(116,viewH/(d||.1)*.72),col=Math.floor(sx);if(col<0||col>=W||d>depth[col]+.12)return;const sy=viewH/2;if(s.kind==='enemy'){redDrawCharacter(sx,sy,size,s.type)}else if(s.kind==='pickup'){const u=size/24;if(s.type==='health'){redPixel(sx-7*u,sy-6*u,14*u,14*u,'#e2d7bd');redPixel(sx-2*u,sy-4*u,4*u,10*u,'#bd2922');redPixel(sx-5*u,sy-1*u,10*u,4*u,'#bd2922')}else{redPixel(sx-6*u,sy-7*u,12*u,14*u,'#58c8dc');redPixel(sx-3*u,sy-4*u,6*u,8*u,'#c4f7f4')}}else{redPixel(sx-8,sy-14,16,28,'#b52a22');redPixel(sx-5,sy-10,10,20,'#e5bd63');redPixel(sx-2,sy-7,4,14,'#6b201a')}})}
- // Aim reticle
- redCtx.fillStyle='#f4e3b2';redCtx.fillRect(W/2-5,viewH/2,11,1);redCtx.fillRect(W/2,viewH/2-5,1,11);
- // Pixel-art first-person energy weapon, different silhouette for each selection
- const gx=W/2,gy=viewH-2;redPixel(gx-29,gy-22,58,24,'#241a16');redPixel(gx-22,gy-27,44,15,'#755a3c');redPixel(gx-17,gy-32,34,8,'#b08a50');redPixel(gx-9,gy-37,18,7,'#4a3b2d');redPixel(gx-4,gy-40,8,4,'#d5b16a');
- if(redWeapon===0){redPixel(gx-4,gy-48,8,12,'#77736a');redPixel(gx-2,gy-53,4,6,'#c4c0a8');redPixel(gx-15,gy-20,30,7,'#9b3026')}
- else if(redWeapon===1){redPixel(gx-3,gy-56,6,19,'#77736a');redPixel(gx-7,gy-42,14,13,'#8d633a');redPixel(gx-19,gy-30,38,7,'#a52a22');redPixel(gx+10,gy-20,7,18,'#5b3927')}
- else{redPixel(gx-10,gy-57,20,22,'#6c7772');redPixel(gx-13,gy-44,26,9,'#b08a50');redPixel(gx-5,gy-62,10,7,'#c6c1a7');redPixel(gx-21,gy-22,42,8,'#a52a22')}
- // Soviet-style command frame and status rails
- redCtx.fillStyle='#711c18';redCtx.fillRect(0,viewH,W,24);redCtx.fillStyle='#d6ae62';redCtx.fillRect(0,viewH,W,2);redCtx.fillRect(0,H-2,W,2);redCtx.fillStyle='#f3d38a';redCtx.font='bold 9px monospace';redCtx.fillText('★ КРАСНОЕ КОМАНДОВАНИЕ ★',5,viewH+11);redCtx.font='8px monospace';redCtx.fillText('ОПЕРАЦИЯ '+String(redLevel+1)+'  //  '+['ЖЕЛЕЗНЫЕ ВОРОТА','КРАСНЫЙ ШТОРМ'][redLevel],5,viewH+20);
- // Corner insignia and metallic rivets
- redCtx.fillStyle='#e5bd63';redCtx.fillRect(2,2,2,2);redCtx.fillRect(W-4,2,2,2);redCtx.fillRect(2,viewH-4,2,2);redCtx.fillRect(W-4,viewH-4,2,2);redCtx.fillStyle='#b72b23';redCtx.fillRect(7,7,12,12);redCtx.fillStyle='#f2d38c';redCtx.font='bold 10px monospace';redCtx.fillText('★',9,17);
- if(Date.now()-redLastFire<100){redCtx.fillStyle='rgba(255,230,130,.75)';redCtx.fillRect(W/2-18,viewH-68,36,12)}
-}
-document.addEventListener('keydown',e=>{if(!document.getElementById('redattackPanel').classList.contains('active')||document.getElementById('games').style.display==='none')return;const k=e.key.toLowerCase();if(['w','a','s','d','arrowleft','arrowright',' ','e','1','2','3'].includes(k))e.preventDefault();if(k==='w')redSetMove('forward',true);if(k==='s')redSetMove('back',true);if(k==='a')redSetMove('left',true);if(k==='d')redSetMove('right',true);if(k==='arrowleft')redTurn=-1;if(k==='arrowright')redTurn=1;if(k===' ')redFire();if(k==='e')redInteract();if(k>='1'&&k<='3')redSelectWeapon(Number(k)-1)});
-document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='w')redSetMove('forward',false);if(k==='s')redSetMove('back',false);if(k==='a')redSetMove('left',false);if(k==='d')redSetMove('right',false);if(k==='arrowleft'||k==='arrowright')redTurn=0});
-redCanvas.addEventListener('pointerdown',e=>{redMouseX=e.clientX;redFire()});redCanvas.addEventListener('pointermove',e=>{if(redMouseX!==null){redPlayer&&(redPlayer.a+=(e.clientX-redMouseX)*.008);redMouseX=e.clientX;redDraw()}});['pointerup','pointercancel','pointerleave'].forEach(ev=>redCanvas.addEventListener(ev,()=>redMouseX=null));redDraw();
 
 </script>
 </body>
